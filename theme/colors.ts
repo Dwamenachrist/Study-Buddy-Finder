@@ -68,4 +68,14 @@ const ANDROID_COLORS = {
 
 const COLORS = Platform.OS === 'ios' ? IOS_SYSTEM_COLORS : ANDROID_COLORS;
 
-export { COLORS };
+// Course color map for light/dark that harmonizes with theme
+const COURSE_COLORS: Record<string, { light: string; dark: string }> = {
+  'DCIT 302': { light: '#7c3aed', dark: '#a78bfa' }, // HCI – purple family
+  'DCIT 301': { light: '#16a34a', dark: '#86efac' }, // SE – green
+  'DCIT 303': { light: '#0ea5e9', dark: '#7dd3fc' }, // DB – sky
+  'DCIT 304': { light: '#f59e0b', dark: '#fcd34d' }, // Networks – amber
+  'DCIT 305': { light: '#ef4444', dark: '#fca5a5' }, // Web – red
+  'MATH 201': { light: '#14b8a6', dark: '#99f6e4' }, // Math – teal
+};
+
+export { COLORS, COURSE_COLORS };

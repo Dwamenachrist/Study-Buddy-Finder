@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Buddy - Find Study Partners</title>
+  
+  <!-- Ionicons CDN -->
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+      gap: 40px;
+    }
+    
+    .screen-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+    
+    .screen-title {
+      color: #fff;
+      font-size: 1.5rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+    
+    .phone-container {
+      width: 375px;
+      height: 1400px; /* Extended height to fit all content */
+      background: #000;
+      border-radius: 40px;
+      padding: 8px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      position: relative;
+    }
+    
+    .phone-container::before {
+      content: '';
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 150px;
+      height: 30px;
+      background: #000;
+      border-radius: 0 0 15px 15px;
+      z-index: 10;
+    }
+    
+    .phone-screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 32px;
+      overflow: hidden;
+      position: relative;
+    }
+    
+    /* Wireframe Screen */
+    .wireframe-screen {
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      overflow: visible; /* No scrolling for Figma export */
+      padding: 20px;
+    }
+    
+    .wireframe-header {
+      margin-top: 60px;
+      margin-bottom: 20px;
+    }
+    
+    .wireframe-title {
+      width: 200px;
+      height: 24px;
+      background: #000;
+      margin-bottom: 12px;
+      position: relative;
+    }
+    
+    .wireframe-title::before {
+      content: 'PAGE TITLE';
+      position: absolute;
+      top: -20px;
+      left: 0;
+      font-size: 10px;
+      color: #666;
+    }
+    
+    .wireframe-subtitle {
+      width: 250px;
+      height: 32px;
+      background: #666;
+      position: relative;
+    }
+    
+    .wireframe-subtitle::before {
+      content: 'SUBTITLE';
+      position: absolute;
+      top: -18px;
+      left: 0;
+      font-size: 10px;
+      color: #999;
+    }
+    
+    .wireframe-search {
+      height: 48px;
+      border: 2px solid #000;
+      border-radius: 12px;
+      margin: 20px 0;
+      position: relative;
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+      gap: 12px;
+    }
+    
+    .wireframe-search::before {
+      content: 'SEARCH BAR';
+      position: absolute;
+      top: -20px;
+      left: 0;
+      font-size: 10px;
+      color: #666;
+    }
+    
+    .wireframe-search-icon {
+      width: 20px;
+      height: 20px;
+      background: #666;
+      border-radius: 50%;
+    }
+    
+    .wireframe-search-text {
+      flex: 1;
+      height: 12px;
+      background: #ccc;
+    }
+    
+    .wireframe-filter-icon {
+      width: 20px;
+      height: 20px;
+      background: #666;
+    }
+    
+    .wireframe-filters {
+      margin-bottom: 20px;
+    }
+    
+    .wireframe-filters-title {
+      width: 100px;
+      height: 14px;
+      background: #000;
+      margin-bottom: 12px;
+      position: relative;
+    }
+    
+    .wireframe-filters-title::before {
+      content: 'SECTION';
+      position: absolute;
+      top: -16px;
+      left: 0;
+      font-size: 9px;
+      color: #666;
+    }
+    
+    .wireframe-filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    
+    .wireframe-chip {
+      height: 32px;
+      border: 2px solid #000;
+      border-radius: 16px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      background: #f0f0f0;
+    }
+    
+    .wireframe-chip-text {
+      width: 60px;
+      height: 10px;
+      background: #666;
+    }
+    
+    .wireframe-results {
+      flex: 1;
+    }
+    
+    .wireframe-results-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    
+    .wireframe-results-title {
+      width: 150px;
+      height: 16px;
+      background: #000;
+    }
+    
+    .wireframe-results-count {
+      width: 80px;
+      height: 12px;
+      background: #666;
+    }
+    
+    .wireframe-sort-options {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    
+    .wireframe-sort-btn {
+      height: 32px;
+      border: 2px solid #000;
+      border-radius: 16px;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      background: #f0f0f0;
+    }
+    
+    .wireframe-sort-text {
+      width: 50px;
+      height: 10px;
+      background: #666;
+    }
+    
+    .wireframe-partner-card {
+      height: 120px;
+      border: 2px solid #000;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      padding: 16px;
+      gap: 12px;
+    }
+    
+    .wireframe-avatar {
+      width: 60px;
+      height: 60px;
+      border: 2px solid #000;
+      border-radius: 50%;
+      background: #f0f0f0;
+    }
+    
+    .wireframe-partner-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    
+    .wireframe-partner-name {
+      width: 100px;
+      height: 14px;
+      background: #000;
+    }
+    
+    .wireframe-partner-details {
+      width: 120px;
+      height: 10px;
+      background: #666;
+    }
+    
+    .wireframe-partner-tags {
+      display: flex;
+      gap: 6px;
+    }
+    
+    .wireframe-tag {
+      width: 50px;
+      height: 20px;
+      border: 1px solid #666;
+      border-radius: 10px;
+    }
+    
+    .wireframe-partner-prefs {
+      width: 140px;
+      height: 10px;
+      background: #666;
+    }
+    
+    .wireframe-partner-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: flex-end;
+    }
+    
+    .wireframe-message-btn {
+      width: 40px;
+      height: 40px;
+      border: 2px solid #000;
+      border-radius: 50%;
+    }
+    
+    .wireframe-invite-btn {
+      width: 70px;
+      height: 36px;
+      border: 2px solid #000;
+      border-radius: 18px;
+    }
+    
+    /* Actual Design Screen */
+    .actual-screen {
+      background: #111827;
+      display: flex;
+      flex-direction: column;
+      overflow: visible; /* No scrolling for Figma export */
+      padding: 20px;
+    }
+    
+    .actual-header {
+      margin-top: 60px;
+      margin-bottom: 24px;
+    }
+    
+    .actual-title {
+      color: #ffffff;
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    
+    .actual-subtitle {
+      color: #9ca3af;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+    
+    .actual-search {
+      background: #1f2937;
+      border: 1px solid #374151;
+      border-radius: 16px;
+      margin: 24px 0;
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+      height: 52px;
+      gap: 12px;
+    }
+    
+    .actual-search-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-size: 1rem;
+      outline: none;
+    }
+    
+    .actual-search-input::placeholder {
+      color: #6b7280;
+    }
+    
+    .actual-filters {
+      margin-bottom: 24px;
+    }
+    
+    .actual-filters-title {
+      color: #ffffff;
+      font-size: 1.125rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    
+    .actual-filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    
+    .actual-chip {
+      background: #374151;
+      color: #ffffff;
+      border: none;
+      border-radius: 20px;
+      padding: 8px 16px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    
+    .actual-chip.active {
+      background: #3b82f6;
+    }
+    
+    .actual-chip:hover {
+      background: #4b5563;
+    }
+    
+    .actual-chip.active:hover {
+      background: #2563eb;
+    }
+    
+    .actual-results {
+      flex: 1;
+    }
+    
+    .actual-results-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 16px;
+    }
+    
+    .actual-results-left {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    
+    .actual-results-title {
+      color: #ffffff;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+    
+    .actual-results-count {
+      color: #9ca3af;
+      font-size: 0.875rem;
+    }
+    
+    .actual-sort-options {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    
+    .actual-sort-btn {
+      background: #1f2937;
+      color: #ffffff;
+      border: 1px solid #374151;
+      border-radius: 20px;
+      padding: 8px 16px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    
+    .actual-sort-btn.active {
+      background: #3b82f6;
+      border-color: #3b82f6;
+    }
+    
+    .actual-sort-btn:hover {
+      background: #374151;
+    }
+    
+    .actual-sort-btn.active:hover {
+      background: #2563eb;
+    }
+    
+    .actual-partner-card {
+      background: #1f2937;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.2s ease;
+    }
+    
+    .actual-partner-card:hover {
+      background: #374151;
+    }
+    
+    .actual-avatar {
+      width: 60px;
+      height: 60px;
+      background: #3b82f6;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 20px;
+      color: white;
+      position: relative;
+    }
+    
+    .actual-avatar.online::after {
+      content: '';
+      position: absolute;
+      bottom: 2px;
+      right: 2px;
+      width: 16px;
+      height: 16px;
+      background: #10b981;
+      border: 3px solid #1f2937;
+      border-radius: 50%;
+    }
+    
+    .actual-partner-info {
+      flex: 1;
+    }
+    
+    .actual-partner-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    
+    .actual-partner-name {
+      color: #ffffff;
+      font-size: 1.125rem;
+      font-weight: 600;
+    }
+    
+    .actual-match-score {
+      background: #3b82f6;
+      color: white;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    
+    .actual-partner-details {
+      color: #9ca3af;
+      font-size: 0.875rem;
+      margin-bottom: 8px;
+    }
+    
+    .actual-partner-tags {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    
+    .actual-tag {
+      color: white;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+    
+    .actual-tag.purple {
+      background: #7c3aed;
+    }
+    
+    .actual-tag.green {
+      background: #10b981;
+    }
+    
+    .actual-tag.blue {
+      background: #3b82f6;
+    }
+    
+    .actual-partner-prefs {
+      color: #9ca3af;
+      font-size: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    
+    .actual-partner-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: flex-end;
+    }
+    
+    .actual-message-btn {
+      background: rgba(59,130,246,0.1);
+      border: 1px solid #3b82f6;
+      border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    
+    .actual-message-btn:hover {
+      background: rgba(59,130,246,0.2);
+    }
+    
+    .actual-invite-btn {
+      background: #3b82f6;
+      color: white;
+      border: none;
+      border-radius: 24px;
+      padding: 10px 20px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    
+    .actual-invite-btn:hover {
+      background: #2563eb;
+      transform: translateY(-1px);
+    }
+    
+    /* Theme Toggle */
+    .theme-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: rgba(255,255,255,0.2);
+      border: none;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #fff;
+      font-size: 24px;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+    }
+    
+    .theme-toggle:hover {
+      background: rgba(255,255,255,0.3);
+      transform: scale(1.1);
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      body {
+        flex-direction: column;
+        gap: 20px;
+        padding: 10px;
+      }
+      
+      .phone-container {
+        width: 300px;
+        height: 1200px; /* Extended for mobile as well */
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Theme Toggle -->
+  <button class="theme-toggle" onclick="toggleTheme()" title="Toggle Theme">
+    🌙
+  </button>
+  
+  <!-- Wireframe Design -->
+  <div class="screen-container">
+    <h2 class="screen-title">📐 Wireframe Design</h2>
+    <div class="phone-container">
+      <div class="phone-screen wireframe-screen">
+        <div class="wireframe-header">
+          <div class="wireframe-title"></div>
+          <div class="wireframe-subtitle"></div>
+        </div>
+        
+        <div class="wireframe-search">
+          <div class="wireframe-search-icon"></div>
+          <div class="wireframe-search-text"></div>
+          <div class="wireframe-filter-icon"></div>
+        </div>
+        
+        <div class="wireframe-filters">
+          <div class="wireframe-filters-title"></div>
+          <div class="wireframe-filter-chips">
+            <div class="wireframe-chip"><div class="wireframe-chip-text"></div></div>
+            <div class="wireframe-chip"><div class="wireframe-chip-text"></div></div>
+            <div class="wireframe-chip"><div class="wireframe-chip-text"></div></div>
+            <div class="wireframe-chip"><div class="wireframe-chip-text"></div></div>
+            <div class="wireframe-chip"><div class="wireframe-chip-text"></div></div>
+          </div>
+        </div>
+        
+        <div class="wireframe-results">
+          <div class="wireframe-results-header">
+            <div class="wireframe-results-title"></div>
+            <div class="wireframe-results-count"></div>
+          </div>
+          
+          <div class="wireframe-sort-options">
+            <div class="wireframe-sort-btn"><div class="wireframe-sort-text"></div></div>
+            <div class="wireframe-sort-btn"><div class="wireframe-sort-text"></div></div>
+            <div class="wireframe-sort-btn"><div class="wireframe-sort-text"></div></div>
+          </div>
+          
+          <div class="wireframe-partner-card">
+            <div class="wireframe-avatar"></div>
+            <div class="wireframe-partner-info">
+              <div class="wireframe-partner-name"></div>
+              <div class="wireframe-partner-details"></div>
+              <div class="wireframe-partner-tags">
+                <div class="wireframe-tag"></div>
+                <div class="wireframe-tag"></div>
+              </div>
+              <div class="wireframe-partner-prefs"></div>
+            </div>
+            <div class="wireframe-partner-actions">
+              <div class="wireframe-message-btn"></div>
+              <div class="wireframe-invite-btn"></div>
+            </div>
+          </div>
+          
+          <div class="wireframe-partner-card">
+            <div class="wireframe-avatar"></div>
+            <div class="wireframe-partner-info">
+              <div class="wireframe-partner-name"></div>
+              <div class="wireframe-partner-details"></div>
+              <div class="wireframe-partner-tags">
+                <div class="wireframe-tag"></div>
+                <div class="wireframe-tag"></div>
+              </div>
+              <div class="wireframe-partner-prefs"></div>
+            </div>
+            <div class="wireframe-partner-actions">
+              <div class="wireframe-message-btn"></div>
+              <div class="wireframe-invite-btn"></div>
+            </div>
+          </div>
+          
+          <div class="wireframe-partner-card">
+            <div class="wireframe-avatar"></div>
+            <div class="wireframe-partner-info">
+              <div class="wireframe-partner-name"></div>
+              <div class="wireframe-partner-details"></div>
+              <div class="wireframe-partner-tags">
+                <div class="wireframe-tag"></div>
+              </div>
+              <div class="wireframe-partner-prefs"></div>
+            </div>
+            <div class="wireframe-partner-actions">
+              <div class="wireframe-message-btn"></div>
+              <div class="wireframe-invite-btn"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Actual Design -->
+  <div class="screen-container">
+    <h2 class="screen-title">🎨 Actual Design</h2>
+    <div class="phone-container">
+      <div class="phone-screen actual-screen">
+        <div class="actual-header">
+          <div class="actual-title">Find Study Partners</div>
+          <div class="actual-subtitle">Discover students who share your courses and study preferences</div>
+        </div>
+        
+        <div class="actual-search">
+          <ion-icon name="search-outline" style="color: #6b7280; font-size: 20px;"></ion-icon>
+          <input type="text" class="actual-search-input" placeholder="Search for study partners..." id="searchInput">
+          <ion-icon name="options-outline" style="color: #6b7280; font-size: 20px; cursor: pointer;"></ion-icon>
+        </div>
+        
+        <div class="actual-filters">
+          <div class="actual-filters-title">Active Filters</div>
+          <div class="actual-filter-chips">
+            <button class="actual-chip active">DCIT 302</button>
+            <button class="actual-chip active">Group Study</button>
+            <button class="actual-chip active">3rd Year</button>
+            <button class="actual-chip active">Online Study</button>
+            <button class="actual-chip active">Library</button>
+          </div>
+        </div>
+        
+        <div class="actual-results">
+          <div class="actual-results-header">
+            <div class="actual-results-left">
+              <div class="actual-results-title">Study Partners (3)</div>
+              <div class="actual-results-count">2 online now</div>
+            </div>
+          </div>
+          
+          <div class="actual-sort-options">
+            <button class="actual-sort-btn active">
+              <ion-icon name="star-outline" style="font-size: 14px;"></ion-icon>
+              Best Match
+            </button>
+            <button class="actual-sort-btn">
+              <ion-icon name="time-outline" style="font-size: 14px;"></ion-icon>
+              Recent
+            </button>
+            <button class="actual-sort-btn">
+              <ion-icon name="radio-outline" style="font-size: 14px;"></ion-icon>
+              Online
+            </button>
+          </div>
+          
+          <div class="actual-partner-card">
+            <div class="actual-avatar online">MO</div>
+            <div class="actual-partner-info">
+              <div class="actual-partner-header">
+                <div class="actual-partner-name">Michael Owusu</div>
+                <div class="actual-match-score">95%</div>
+              </div>
+              <div class="actual-partner-details">3rd Year • Computer Science</div>
+              <div class="actual-partner-tags">
+                <div class="actual-tag purple">DCIT 302</div>
+                <div class="actual-tag green">DCIT 301</div>
+              </div>
+              <div class="actual-partner-prefs">
+                <ion-icon name="heart-outline" style="font-size: 12px;"></ion-icon>
+                Prefers: Group Study, Library
+              </div>
+            </div>
+            <div class="actual-partner-actions">
+              <div class="actual-message-btn">
+                <ion-icon name="chatbubble-outline" style="color: #3b82f6; font-size: 20px;"></ion-icon>
+              </div>
+              <button class="actual-invite-btn">Invite</button>
+            </div>
+          </div>
+          
+          <div class="actual-partner-card">
+            <div class="actual-avatar">JB</div>
+            <div class="actual-partner-info">
+              <div class="actual-partner-header">
+                <div class="actual-partner-name">Jennifer Boateng</div>
+                <div class="actual-match-score">88%</div>
+              </div>
+              <div class="actual-partner-details">3rd Year • Computer Science</div>
+              <div class="actual-partner-tags">
+                <div class="actual-tag green">DCIT 301</div>
+                <div class="actual-tag blue">DCIT 303</div>
+              </div>
+              <div class="actual-partner-prefs">
+                <ion-icon name="heart-outline" style="font-size: 12px;"></ion-icon>
+                Prefers: One-on-One, Online
+              </div>
+            </div>
+            <div class="actual-partner-actions">
+              <div class="actual-message-btn">
+                <ion-icon name="chatbubble-outline" style="color: #3b82f6; font-size: 20px;"></ion-icon>
+              </div>
+              <button class="actual-invite-btn">Invite</button>
+            </div>
+          </div>
+          
+          <div class="actual-partner-card">
+            <div class="actual-avatar online">DM</div>
+            <div class="actual-partner-info">
+              <div class="actual-partner-header">
+                <div class="actual-partner-name">David Mensah</div>
+                <div class="actual-match-score">82%</div>
+              </div>
+              <div class="actual-partner-details">3rd Year • Computer Science</div>
+              <div class="actual-partner-tags">
+                <div class="actual-tag purple">DCIT 302</div>
+              </div>
+              <div class="actual-partner-prefs">
+                <ion-icon name="heart-outline" style="font-size: 12px;"></ion-icon>
+                Prefers: Library, Quiet Study
+              </div>
+            </div>
+            <div class="actual-partner-actions">
+              <div class="actual-message-btn">
+                <ion-icon name="chatbubble-outline" style="color: #3b82f6; font-size: 20px;"></ion-icon>
+              </div>
+              <button class="actual-invite-btn">Invite</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <script>
+    let isDark = false;
+    
+    function toggleTheme() {
+      isDark = !isDark;
+      const toggle = document.querySelector('.theme-toggle');
+      
+      if (isDark) {
+        document.body.style.background = 'linear-gradient(135deg, #1a1a2e 0%, #16213e 100%)';
+        toggle.textContent = '☀️';
+        
+        // Update actual design for lighter dark mode
+        const actualScreen = document.querySelector('.actual-screen');
+        actualScreen.style.background = '#0f172a';
+        
+        const partnerCards = document.querySelectorAll('.actual-partner-card');
+        partnerCards.forEach(card => {
+          card.style.background = '#1e293b';
+        });
+        
+        const searchBar = document.querySelector('.actual-search');
+        searchBar.style.background = '#1e293b';
+        
+        const chips = document.querySelectorAll('.actual-chip');
+        chips.forEach(chip => {
+          if (!chip.classList.contains('active')) {
+            chip.style.background = '#1e293b';
+          }
+        });
+        
+        const sortBtns = document.querySelectorAll('.actual-sort-btn');
+        sortBtns.forEach(btn => {
+          if (!btn.classList.contains('active')) {
+            btn.style.background = '#1e293b';
+          }
+        });
+      } else {
+        document.body.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+        toggle.textContent = '🌙';
+        
+        // Reset actual design for original dark mode
+        const actualScreen = document.querySelector('.actual-screen');
+        actualScreen.style.background = '#111827';
+        
+        const partnerCards = document.querySelectorAll('.actual-partner-card');
+        partnerCards.forEach(card => {
+          card.style.background = '#1f2937';
+        });
+        
+        const searchBar = document.querySelector('.actual-search');
+        searchBar.style.background = '#1f2937';
+        
+        const chips = document.querySelectorAll('.actual-chip');
+        chips.forEach(chip => {
+          if (!chip.classList.contains('active')) {
+            chip.style.background = '#374151';
+          }
+        });
+        
+        const sortBtns = document.querySelectorAll('.actual-sort-btn');
+        sortBtns.forEach(btn => {
+          if (!btn.classList.contains('active')) {
+            btn.style.background = '#1f2937';
+          }
+        });
+      }
+    }
+    
+    // Interactive functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      // Filter chips
+      const filterChips = document.querySelectorAll('.actual-chip');
+      filterChips.forEach(chip => {
+        chip.addEventListener('click', function() {
+          this.classList.toggle('active');
+        });
+      });
+      
+      // Sort buttons
+      const sortBtns = document.querySelectorAll('.actual-sort-btn');
+      sortBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+          sortBtns.forEach(b => b.classList.remove('active'));
+          this.classList.add('active');
+        });
+      });
+      
+      // Invite buttons
+      const inviteButtons = document.querySelectorAll('.actual-invite-btn');
+      inviteButtons.forEach(btn => {
+        btn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          this.textContent = 'Invited!';
+          this.style.background = '#10b981';
+          setTimeout(() => {
+            this.textContent = 'Invite';
+            this.style.background = '#3b82f6';
+          }, 2000);
+        });
+      });
+      
+      // Message buttons
+      const messageButtons = document.querySelectorAll('.actual-message-btn');
+      messageButtons.forEach(btn => {
+        btn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          alert('💬 Opening Chat\n\n(In the real app, this would open the chat with this partner)');
+        });
+      });
+      
+      // Partner cards
+      const partnerCards = document.querySelectorAll('.actual-partner-card');
+      partnerCards.forEach(card => {
+        card.addEventListener('click', function(e) {
+          if (!e.target.closest('button') && !e.target.closest('.actual-message-btn')) {
+            alert('👋 Partner Profile\n\n(In the real app, this would show the full partner profile)');
+          }
+        });
+      });
+      
+      // Search functionality
+      const searchInput = document.getElementById('searchInput');
+      searchInput.addEventListener('input', function() {
+        console.log('Searching for:', this.value);
+        // In real app, this would filter results
+      });
+    });
+  </script>
+</body>
+</html>
+
+
+
+

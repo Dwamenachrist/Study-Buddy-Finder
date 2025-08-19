@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study Groups - HTML Screen</title>
+
+  <!-- Ionicons CDN -->
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      padding: 24px;
+    }
+
+    .screen-container { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+    .screen-title { color: #fff; font-weight: 800; text-shadow: 0 2px 8px rgba(0,0,0,0.25); }
+
+    .phone-container {
+      width: 375px;
+      height: 1700px; /* Extended to fit full content; no scrolling for Figma export */
+      background: #000;
+      border-radius: 40px;
+      padding: 8px;
+      position: relative;
+      box-shadow: 0 24px 48px rgba(0,0,0,0.35);
+    }
+    .phone-container::before {
+      content: '';
+      position: absolute; top: 8px; left: 50%; transform: translateX(-50%);
+      width: 150px; height: 30px; background: #000; border-radius: 0 0 16px 16px; z-index: 2;
+    }
+    .phone-screen { width: 100%; height: 100%; border-radius: 32px; overflow: hidden; position: relative; }
+
+    /* Wireframe */
+    .wireframe-screen { background: #ffffff; padding: 20px; display: flex; flex-direction: column; overflow: visible; }
+    .wf-header { margin-top: 60px; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; }
+    .wf-title { width: 160px; height: 22px; background: #000; }
+    .wf-cta { width: 140px; height: 40px; border: 2px solid #000; border-radius: 20px; }
+    .wf-sub { width: 240px; height: 28px; background: #666; margin-top: 10px; }
+    .wf-tabs { display: flex; gap: 12px; margin: 20px 0; }
+    .wf-tab { height: 34px; padding: 0 14px; border: 2px solid #000; border-radius: 18px; background: #f2f2f2; }
+    .wf-section-title { width: 180px; height: 18px; background: #000; margin: 18px 0 12px; }
+    .wf-card { border: 2px solid #000; border-radius: 14px; padding: 16px; display: flex; gap: 12px; margin-bottom: 14px; }
+    .wf-icon { width: 56px; height: 56px; border: 2px solid #000; border-radius: 16px; position: relative; }
+    .wf-status-dot { position: absolute; right: -2px; bottom: -2px; width: 14px; height: 14px; border-radius: 50%; background: #000; }
+    .wf-grow { flex: 1; }
+    .wf-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+    .wf-title-sm { width: 180px; height: 14px; background: #000; }
+    .wf-badges { display: flex; gap: 8px; }
+    .wf-badge { width: 60px; height: 20px; border: 2px solid #000; border-radius: 10px; }
+    .wf-meta { width: 160px; height: 12px; background: #666; }
+    .wf-desc { width: 100%; height: 28px; background: #e5e5e5; margin: 8px 0; }
+    .wf-tags { display: flex; gap: 8px; }
+    .wf-tag { width: 70px; height: 20px; border: 1px solid #666; border-radius: 10px; }
+    .wf-action { width: 44px; height: 44px; border: 2px solid #000; border-radius: 50%; }
+
+    /* Actual */
+    .actual-screen { background: #0f172a; padding: 20px; display: flex; flex-direction: column; overflow: visible; }
+    .header { margin-top: 60px; }
+    .title { color: #ffffff; font-size: 28px; font-weight: 800; letter-spacing: 0.2px; }
+    .subtitle { color: #9ca3af; margin-top: 6px; line-height: 1.4; }
+    .cta-row { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; }
+    .create-btn { background: #3b82f6; color: #fff; padding: 10px 16px; border: none; border-radius: 999px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 8px 20px rgba(59,130,246,0.35); }
+    .tabs { display: flex; gap: 12px; margin: 20px 0 12px; }
+    .tab { background: #111827; border: 1px solid #1f2937; color: #e5e7eb; padding: 8px 14px; border-radius: 999px; font-weight: 600; font-size: 14px; }
+    .tab.active { background: #3b82f6; border-color: #3b82f6; }
+
+    .section-title { color: #ffffff; font-weight: 800; margin: 18px 0 12px; font-size: 18px; }
+
+    .card { background: #111827; border: 1px solid #1f2937; border-radius: 18px; padding: 16px; display: flex; gap: 12px; margin-bottom: 16px; box-shadow: 0 6px 18px rgba(0,0,0,0.25); }
+    .icon-box { width: 56px; height: 56px; border-radius: 16px; display: flex; align-items: center; justify-content: center; position: relative; }
+    .icon-box.purple { background: #7c3aed; }
+    .icon-box.blue { background: #2563eb; }
+    .icon-box.green { background: #059669; }
+    .online-dot { position: absolute; bottom: -2px; right: -2px; width: 14px; height: 14px; background: #10b981; border: 3px solid #111827; border-radius: 50%; }
+
+    .card-main { flex: 1; }
+    .card-top { display: flex; align-items: center; justify-content: space-between; }
+    .name-row { display: flex; align-items: center; gap: 8px; }
+    .name { color: #ffffff; font-weight: 800; font-size: 17px; }
+    .badges { display: flex; gap: 8px; align-items: center; }
+    .badge-owner { background: #f59e0b; color: #111827; padding: 2px 8px; border-radius: 10px; font-size: 12px; font-weight: 800; }
+    .badge-active { background: #065f46; color: #34d399; padding: 2px 8px; border-radius: 10px; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; gap: 6px; }
+    .meta { color: #9ca3af; font-size: 12px; display: flex; align-items: center; gap: 10px; }
+    .desc { color: #cbd5e1; margin: 8px 0; line-height: 1.4; }
+    .tags { display: flex; flex-wrap: wrap; gap: 10px; }
+    .tag { color: #9ca3af; background: #1f2937; border: 1px solid #273245; padding: 6px 10px; border-radius: 999px; font-size: 12px; }
+    .card-actions { display: flex; align-items: center; gap: 10px; }
+    .icon-btn { width: 44px; height: 44px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; border: 1px solid #1f2937; background: #0b1220; color: #60a5fa; }
+    .join-btn { background: #3b82f6; color: #fff; border: none; border-radius: 999px; font-weight: 800; padding: 10px 18px; box-shadow: 0 8px 20px rgba(59,130,246,0.35); }
+
+    /* Theme toggle */
+    .theme-toggle { position: fixed; top: 20px; right: 20px; width: 50px; height: 50px; border-radius: 50%; border: none; color: #fff; background: rgba(255,255,255,0.2); backdrop-filter: blur(10px); cursor: pointer; font-size: 22px; display: flex; align-items: center; justify-content: center; z-index: 5; }
+
+    @media (max-width: 768px) {
+      body { flex-direction: column; gap: 24px; }
+      .phone-container { width: 300px; height: 1500px; }
+    }
+  </style>
+</head>
+<body>
+  <button class="theme-toggle" onclick="toggleTheme()" title="Toggle Theme">🌙</button>
+
+  <!-- Wireframe Side -->
+  <div class="screen-container">
+    <div class="screen-title">📐 Wireframe</div>
+    <div class="phone-container">
+      <div class="phone-screen wireframe-screen">
+        <div class="wf-header">
+          <div>
+            <div class="wf-title"></div>
+            <div class="wf-sub"></div>
+          </div>
+          <div class="wf-cta"></div>
+        </div>
+        <div class="wf-tabs">
+          <div class="wf-tab"></div>
+          <div class="wf-tab"></div>
+          <div class="wf-tab"></div>
+          <div class="wf-tab"></div>
+        </div>
+
+        <div class="wf-section-title"></div>
+        <div class="wf-card">
+          <div class="wf-icon"><div class="wf-status-dot"></div></div>
+          <div class="wf-grow">
+            <div class="wf-row">
+              <div class="wf-title-sm"></div>
+              <div class="wf-badges">
+                <div class="wf-badge"></div>
+                <div class="wf-badge"></div>
+              </div>
+            </div>
+            <div class="wf-meta"></div>
+            <div class="wf-desc"></div>
+            <div class="wf-tags">
+              <div class="wf-tag"></div>
+              <div class="wf-tag"></div>
+              <div class="wf-tag"></div>
+            </div>
+          </div>
+          <div class="wf-action"></div>
+        </div>
+
+        <div class="wf-card">
+          <div class="wf-icon"><div class="wf-status-dot"></div></div>
+          <div class="wf-grow">
+            <div class="wf-row">
+              <div class="wf-title-sm"></div>
+              <div class="wf-badges">
+                <div class="wf-badge"></div>
+                <div class="wf-badge"></div>
+              </div>
+            </div>
+            <div class="wf-meta"></div>
+            <div class="wf-desc"></div>
+            <div class="wf-tags">
+              <div class="wf-tag"></div>
+              <div class="wf-tag"></div>
+              <div class="wf-tag"></div>
+            </div>
+          </div>
+          <div class="wf-action"></div>
+        </div>
+
+        <div class="wf-section-title"></div>
+        <div class="wf-card">
+          <div class="wf-icon"></div>
+          <div class="wf-grow">
+            <div class="wf-row">
+              <div class="wf-title-sm"></div>
+              <div class="wf-badges"><div class="wf-badge"></div></div>
+            </div>
+            <div class="wf-meta"></div>
+            <div class="wf-desc"></div>
+            <div class="wf-tags">
+              <div class="wf-tag"></div>
+              <div class="wf-tag"></div>
+              <div class="wf-tag"></div>
+            </div>
+          </div>
+          <div class="wf-action"></div>
+        </div>
+
+        <div class="wf-card">
+          <div class="wf-icon"></div>
+          <div class="wf-grow">
+            <div class="wf-row">
+              <div class="wf-title-sm"></div>
+              <div class="wf-badges"><div class="wf-badge"></div></div>
+            </div>
+            <div class="wf-meta"></div>
+            <div class="wf-desc"></div>
+            <div class="wf-tags">
+              <div class="wf-tag"></div>
+              <div class="wf-tag"></div>
+              <div class="wf-tag"></div>
+            </div>
+          </div>
+          <div class="wf-action"></div>
+        </div>
+
+        <div class="wf-card">
+          <div class="wf-icon"></div>
+          <div class="wf-grow">
+            <div class="wf-row">
+              <div class="wf-title-sm"></div>
+              <div class="wf-badges"><div class="wf-badge"></div></div>
+            </div>
+            <div class="wf-meta"></div>
+            <div class="wf-desc"></div>
+            <div class="wf-tags">
+              <div class="wf-tag"></div>
+              <div class="wf-tag"></div>
+              <div class="wf-tag"></div>
+            </div>
+          </div>
+          <div class="wf-action"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Actual Design Side -->
+  <div class="screen-container">
+    <div class="screen-title">🎨 Actual Design</div>
+    <div class="phone-container">
+      <div class="phone-screen actual-screen">
+        <div class="header">
+          <div class="title">Study Groups</div>
+          <div class="subtitle">Join groups, collaborate, and learn together</div>
+          <div class="cta-row">
+            <div></div>
+            <button class="create-btn">
+              <ion-icon name="add-outline"></ion-icon>
+              Create Group
+            </button>
+          </div>
+        </div>
+
+        <div class="tabs">
+          <button class="tab active">All</button>
+          <button class="tab">Active</button>
+          <button class="tab">Open</button>
+          <button class="tab">My Groups</button>
+        </div>
+
+        <div class="section-title">My Groups (2)</div>
+        <!-- My Group 1 -->
+        <div class="card">
+          <div class="icon-box purple">
+            <ion-icon name="laptop-outline" style="color:#ffffff; font-size:26px;"></ion-icon>
+            <div class="online-dot"></div>
+          </div>
+          <div class="card-main">
+            <div class="card-top">
+              <div class="name-row">
+                <div class="name">DCIT 302 Study Group</div>
+                <div class="badges">
+                  <div class="badge-owner">Owner</div>
+                  <div class="badge-active"><ion-icon name="ellipse" style="font-size:8px"></ion-icon>Active</div>
+                </div>
+              </div>
+              <div class="card-actions">
+                <ion-icon name="chatbubble-ellipses-outline" class="icon-btn" style="font-size:22px"></ion-icon>
+              </div>
+            </div>
+            <div class="meta">
+              <span><ion-icon name="people-outline"></ion-icon> 8 members</span>
+              <span><ion-icon name="time-outline"></ion-icon> 2 hours ago</span>
+            </div>
+            <div class="desc">Weekly study sessions for Human Computer Interaction</div>
+            <div class="tags">
+              <div class="tag">HCI</div>
+              <div class="tag">UI/UX</div>
+              <div class="tag">Research</div>
+            </div>
+          </div>
+          <ion-icon name="settings-outline" class="icon-btn" style="font-size:22px"></ion-icon>
+        </div>
+
+        <!-- My Group 2 -->
+        <div class="card">
+          <div class="icon-box blue">
+            <ion-icon name="book-outline" style="color:#ffffff; font-size:26px;"></ion-icon>
+            <div class="online-dot"></div>
+          </div>
+          <div class="card-main">
+            <div class="card-top">
+              <div class="name-row">
+                <div class="name">Computer Science Group</div>
+                <div class="badges">
+                  <div class="badge-active"><ion-icon name="ellipse" style="font-size:8px"></ion-icon>Active</div>
+                </div>
+              </div>
+              <div class="card-actions">
+                <ion-icon name="chatbubble-ellipses-outline" class="icon-btn" style="font-size:22px"></ion-icon>
+              </div>
+            </div>
+            <div class="meta">
+              <span><ion-icon name="people-outline"></ion-icon> 15 members</span>
+              <span><ion-icon name="time-outline"></ionicon> 5 minutes ago</span>
+            </div>
+            <div class="desc">General CS discussion and project collaboration</div>
+            <div class="tags">
+              <div class="tag">Programming</div>
+              <div class="tag">Projects</div>
+              <div class="tag">Collaboration</div>
+            </div>
+          </div>
+          <ion-icon name="settings-outline" class="icon-btn" style="font-size:22px"></ion-icon>
+        </div>
+
+        <div class="section-title">Discover Groups (3)</div>
+        <!-- Discover 1 -->
+        <div class="card">
+          <div class="icon-box green">
+            <ion-icon name="laptop-outline" style="color:#ffffff; font-size:26px;"></ion-icon>
+          </div>
+          <div class="card-main">
+            <div class="card-top">
+              <div class="name-row">
+                <div class="name">DCIT 301 Study Group</div>
+                <div class="badges">
+                  <div class="badge-active" style="background:#052e2b; color:#34d399;">Open</div>
+                </div>
+              </div>
+              <div class="card-actions">
+                <button class="join-btn">Join</button>
+              </div>
+            </div>
+            <div class="meta"><ion-icon name="people-outline"></ion-icon> 5 members</div>
+            <div class="desc">Programming fundamentals study group</div>
+            <div class="tags">
+              <div class="tag">Python</div>
+              <div class="tag">Java</div>
+              <div class="tag">Algorithms</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Discover 2 -->
+        <div class="card">
+          <div class="icon-box blue">
+            <ion-icon name="calculator-outline" style="color:#ffffff; font-size:26px;"></ion-icon>
+          </div>
+          <div class="card-main">
+            <div class="card-top">
+              <div class="name-row">
+                <div class="name">Math Club</div>
+                <div class="badges">
+                  <div class="badge-active" style="background:#052e2b; color:#34d399;">Open</div>
+                </div>
+              </div>
+              <div class="card-actions">
+                <button class="join-btn">Join</button>
+              </div>
+            </div>
+            <div class="meta"><ion-icon name="people-outline"></ion-icon> 12 members</div>
+            <div class="desc">Mathematics problem solving and theory</div>
+            <div class="tags">
+              <div class="tag">Calculus</div>
+              <div class="tag">Statistics</div>
+              <div class="tag">Problem Solving</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Discover 3 -->
+        <div class="card">
+          <div class="icon-box blue">
+            <ion-icon name="aperture-outline" style="color:#ffffff; font-size:26px;"></ion-icon>
+          </div>
+          <div class="card-main">
+            <div class="card-top">
+              <div class="name-row">
+                <div class="name">Physics Study Circle</div>
+                <div class="badges">
+                  <div class="badge-active" style="background:#052e2b; color:#34d399;">Open</div>
+                </div>
+              </div>
+              <div class="card-actions">
+                <button class="join-btn">Join</button>
+              </div>
+            </div>
+            <div class="meta"><ion-icon name="people-outline"></ion-icon> 8 members</div>
+            <div class="desc">Physics concepts and practical applications</div>
+            <div class="tags">
+              <div class="tag">Mechanics</div>
+              <div class="tag">Thermodynamics</div>
+              <div class="tag">Optics</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let darkAlt = false;
+    function toggleTheme() {
+      darkAlt = !darkAlt;
+      const body = document.body;
+      body.style.background = darkAlt
+        ? 'linear-gradient(135deg, #1a1a2e 0%, #16213e 100%)'
+        : 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+
+      const cards = document.querySelectorAll('.card');
+      cards.forEach(card => {
+        card.style.background = darkAlt ? '#0b1220' : '#111827';
+        card.style.borderColor = darkAlt ? '#122138' : '#1f2937';
+      });
+    }
+
+    // Lightweight interactivity
+    document.addEventListener('click', (e) => {
+      if (e.target.classList.contains('join-btn')) {
+        const btn = e.target;
+        btn.textContent = 'Joined';
+        btn.style.background = '#10b981';
+        setTimeout(() => { btn.textContent = 'Join'; btn.style.background = '#3b82f6'; }, 2000);
+      }
+      if (e.target.classList.contains('tab')) {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        e.target.classList.add('active');
+      }
+    });
+  </script>
+</body>
+</html>
+
+
+
+
+

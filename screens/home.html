@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Buddy - Home</title>
+  
+  <!-- Ionicons CDN -->
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+      gap: 40px;
+    }
+    
+    .screen-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+    
+    .screen-title {
+      color: #fff;
+      font-size: 1.5rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+    
+    .phone-container {
+      width: 375px;
+      height: 1200px; /* Extended height to fit all content */
+      background: #000;
+      border-radius: 40px;
+      padding: 8px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      position: relative;
+    }
+    
+    .phone-container::before {
+      content: '';
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 150px;
+      height: 30px;
+      background: #000;
+      border-radius: 0 0 15px 15px;
+      z-index: 10;
+    }
+    
+    .phone-screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 32px;
+      overflow: hidden;
+      position: relative;
+    }
+    
+    /* Wireframe Screen */
+    .wireframe-screen {
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      overflow: visible; /* No scrolling for Figma export */
+    }
+    
+    .wireframe-header {
+      height: 200px;
+      border: 2px solid #000;
+      margin: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+    
+    .wireframe-header::before {
+      content: 'HEADER SECTION';
+      position: absolute;
+      top: -20px;
+      left: 0;
+      font-size: 10px;
+      color: #666;
+    }
+    
+    .wireframe-welcome {
+      width: 120px;
+      height: 12px;
+      background: #666;
+      margin-bottom: 8px;
+    }
+    
+    .wireframe-name {
+      width: 80px;
+      height: 20px;
+      background: #000;
+      margin-bottom: 8px;
+    }
+    
+    .wireframe-subtitle {
+      width: 150px;
+      height: 12px;
+      background: #666;
+      margin-bottom: 20px;
+    }
+    
+    .wireframe-stats {
+      display: flex;
+      gap: 8px;
+      padding: 0 10px;
+    }
+    
+    .wireframe-stat-card {
+      flex: 1;
+      height: 80px;
+      border: 2px solid #000;
+      border-radius: 8px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .wireframe-stat-card::before {
+      content: 'STAT';
+      font-size: 8px;
+      color: #666;
+      position: absolute;
+      top: 4px;
+      left: 4px;
+    }
+    
+    .wireframe-stat-icon {
+      width: 20px;
+      height: 20px;
+      background: #666;
+      border-radius: 50%;
+      margin-bottom: 4px;
+    }
+    
+    .wireframe-stat-number {
+      width: 16px;
+      height: 12px;
+      background: #000;
+      margin-bottom: 2px;
+    }
+    
+    .wireframe-stat-label {
+      width: 40px;
+      height: 8px;
+      background: #666;
+    }
+    
+    .wireframe-section {
+      margin: 20px 10px 10px;
+      position: relative;
+    }
+    
+    .wireframe-section-title {
+      width: 150px;
+      height: 16px;
+      background: #000;
+      margin-bottom: 12px;
+      position: relative;
+    }
+    
+    .wireframe-section-title::before {
+      content: 'SECTION TITLE';
+      position: absolute;
+      top: -16px;
+      left: 0;
+      font-size: 9px;
+      color: #666;
+    }
+    
+    .wireframe-partner-card {
+      height: 80px;
+      border: 2px solid #000;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      padding: 12px;
+      gap: 12px;
+    }
+    
+    .wireframe-avatar {
+      width: 50px;
+      height: 50px;
+      border: 2px solid #000;
+      border-radius: 50%;
+      background: #f0f0f0;
+    }
+    
+    .wireframe-partner-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    
+    .wireframe-partner-name {
+      width: 80px;
+      height: 12px;
+      background: #000;
+    }
+    
+    .wireframe-partner-status {
+      width: 50px;
+      height: 8px;
+      background: #666;
+    }
+    
+    .wireframe-partner-tags {
+      display: flex;
+      gap: 4px;
+    }
+    
+    .wireframe-tag {
+      width: 40px;
+      height: 16px;
+      border: 1px solid #666;
+      border-radius: 8px;
+    }
+    
+    .wireframe-action-button {
+      width: 60px;
+      height: 32px;
+      border: 2px solid #000;
+      border-radius: 16px;
+    }
+    
+    .wireframe-quick-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      padding: 0 10px;
+    }
+    
+    .wireframe-action-card {
+      height: 100px;
+      border: 2px solid #000;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    
+    .wireframe-action-icon {
+      width: 32px;
+      height: 32px;
+      border: 2px solid #666;
+      border-radius: 8px;
+    }
+    
+    .wireframe-action-title {
+      width: 60px;
+      height: 12px;
+      background: #000;
+    }
+    
+    .wireframe-action-desc {
+      width: 80px;
+      height: 8px;
+      background: #666;
+    }
+    
+    /* Actual Design Screen */
+    .actual-screen {
+      background: #000000;
+      display: flex;
+      flex-direction: column;
+      overflow: visible; /* No scrolling for Figma export */
+    }
+    
+    .actual-header {
+      background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+      padding: 60px 20px 30px;
+      border-radius: 0 0 24px 24px;
+      position: relative;
+    }
+    
+    .actual-notification {
+      position: absolute;
+      top: 60px;
+      right: 20px;
+      width: 48px;
+      height: 48px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(10px);
+    }
+    
+    .actual-notification::after {
+      content: '3';
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      width: 20px;
+      height: 20px;
+      background: #ef4444;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: white;
+    }
+    
+    .actual-welcome {
+      color: rgba(255,255,255,0.8);
+      font-size: 16px;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .actual-name {
+      color: white;
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    
+    .actual-subtitle {
+      color: rgba(255,255,255,0.7);
+      font-size: 16px;
+      margin-bottom: 24px;
+    }
+    
+    .actual-stats {
+      display: flex;
+      gap: 12px;
+    }
+    
+    .actual-stat-card {
+      flex: 1;
+      background: rgba(255,255,255,0.15);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+    }
+    
+    .actual-stat-icon {
+      font-size: 24px;
+      margin-bottom: 8px;
+      color: white;
+    }
+    
+    .actual-stat-number {
+      color: white;
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    
+    .actual-stat-label {
+      color: rgba(255,255,255,0.8);
+      font-size: 12px;
+    }
+    
+    .actual-content {
+      padding: 20px;
+      flex: 1;
+    }
+    
+    .actual-section {
+      margin-bottom: 24px;
+    }
+    
+    .actual-section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    
+    .actual-section-title {
+      color: white;
+      font-size: 20px;
+      font-weight: 700;
+    }
+    
+    .actual-section-subtitle {
+      color: #9ca3af;
+      font-size: 14px;
+    }
+    
+    .actual-see-all {
+      color: #3b82f6;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    
+    .actual-partner-card {
+      background: #1f2937;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    
+    .actual-avatar {
+      width: 50px;
+      height: 50px;
+      background: #3b82f6;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 18px;
+      color: white;
+      position: relative;
+    }
+    
+    .actual-avatar.online::after {
+      content: '';
+      position: absolute;
+      bottom: 2px;
+      right: 2px;
+      width: 12px;
+      height: 12px;
+      background: #10b981;
+      border: 2px solid #1f2937;
+      border-radius: 50%;
+    }
+    
+    .actual-partner-info {
+      flex: 1;
+    }
+    
+    .actual-partner-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    
+    .actual-partner-name {
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+    }
+    
+    .actual-online-status {
+      color: #10b981;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    
+    .actual-partner-tags {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    
+    .actual-tag {
+      background: #7c3aed;
+      color: white;
+      padding: 2px 8px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 500;
+    }
+    
+    .actual-tag.green {
+      background: #10b981;
+    }
+    
+    .actual-partner-prefs {
+      color: #9ca3af;
+      font-size: 12px;
+    }
+    
+    .actual-invite-btn {
+      background: #3b82f6;
+      color: white;
+      border: none;
+      border-radius: 20px;
+      padding: 8px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    
+    .actual-invite-btn:hover {
+      background: #2563eb;
+      transform: translateY(-1px);
+    }
+    
+    .actual-message-btn {
+      background: rgba(59,130,246,0.1);
+      border: 1px solid #3b82f6;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      margin-right: 8px;
+    }
+    
+    .actual-message-btn:hover {
+      background: rgba(59,130,246,0.2);
+    }
+    
+    .actual-quick-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    
+    .actual-action-card {
+      background: #1f2937;
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    
+    .actual-action-card:hover {
+      background: #374151;
+      transform: translateY(-2px);
+    }
+    
+    .actual-action-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 12px;
+      font-size: 24px;
+    }
+    
+    .actual-action-icon.search {
+      background: rgba(139,69,193,0.2);
+      color: #8b45c1;
+    }
+    
+    .actual-action-icon.group {
+      background: rgba(16,185,129,0.2);
+      color: #10b981;
+    }
+    
+    .actual-action-icon.schedule {
+      background: rgba(245,158,11,0.2);
+      color: #f59e0b;
+    }
+    
+    .actual-action-icon.courses {
+      background: rgba(59,130,246,0.2);
+      color: #3b82f6;
+    }
+    
+    .actual-action-title {
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    
+    .actual-action-desc {
+      color: #9ca3af;
+      font-size: 12px;
+    }
+    
+    /* Theme Toggle */
+    .theme-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: rgba(255,255,255,0.2);
+      border: none;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #fff;
+      font-size: 24px;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+    }
+    
+    .theme-toggle:hover {
+      background: rgba(255,255,255,0.3);
+      transform: scale(1.1);
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      body {
+        flex-direction: column;
+        gap: 20px;
+        padding: 10px;
+      }
+      
+      .phone-container {
+        width: 300px;
+        height: 1000px; /* Extended for mobile as well */
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Theme Toggle -->
+  <button class="theme-toggle" onclick="toggleTheme()" title="Toggle Theme">
+    🌙
+  </button>
+  
+  <!-- Wireframe Design -->
+  <div class="screen-container">
+    <h2 class="screen-title">📐 Wireframe Design</h2>
+    <div class="phone-container">
+      <div class="phone-screen wireframe-screen">
+        <div class="wireframe-header">
+          <div class="wireframe-welcome"></div>
+          <div class="wireframe-name"></div>
+          <div class="wireframe-subtitle"></div>
+          <div class="wireframe-stats">
+            <div class="wireframe-stat-card">
+              <div class="wireframe-stat-icon"></div>
+              <div class="wireframe-stat-number"></div>
+              <div class="wireframe-stat-label"></div>
+            </div>
+            <div class="wireframe-stat-card">
+              <div class="wireframe-stat-icon"></div>
+              <div class="wireframe-stat-number"></div>
+              <div class="wireframe-stat-label"></div>
+            </div>
+            <div class="wireframe-stat-card">
+              <div class="wireframe-stat-icon"></div>
+              <div class="wireframe-stat-number"></div>
+              <div class="wireframe-stat-label"></div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="wireframe-section">
+          <div class="wireframe-section-title"></div>
+          <div class="wireframe-partner-card">
+            <div class="wireframe-avatar"></div>
+            <div class="wireframe-partner-info">
+              <div class="wireframe-partner-name"></div>
+              <div class="wireframe-partner-status"></div>
+              <div class="wireframe-partner-tags">
+                <div class="wireframe-tag"></div>
+                <div class="wireframe-tag"></div>
+              </div>
+            </div>
+            <div class="wireframe-action-button"></div>
+          </div>
+          <div class="wireframe-partner-card">
+            <div class="wireframe-avatar"></div>
+            <div class="wireframe-partner-info">
+              <div class="wireframe-partner-name"></div>
+              <div class="wireframe-partner-status"></div>
+              <div class="wireframe-partner-tags">
+                <div class="wireframe-tag"></div>
+                <div class="wireframe-tag"></div>
+              </div>
+            </div>
+            <div class="wireframe-action-button"></div>
+          </div>
+        </div>
+        
+        <div class="wireframe-section">
+          <div class="wireframe-section-title"></div>
+          <div class="wireframe-quick-actions">
+            <div class="wireframe-action-card">
+              <div class="wireframe-action-icon"></div>
+              <div class="wireframe-action-title"></div>
+              <div class="wireframe-action-desc"></div>
+            </div>
+            <div class="wireframe-action-card">
+              <div class="wireframe-action-icon"></div>
+              <div class="wireframe-action-title"></div>
+              <div class="wireframe-action-desc"></div>
+            </div>
+            <div class="wireframe-action-card">
+              <div class="wireframe-action-icon"></div>
+              <div class="wireframe-action-title"></div>
+              <div class="wireframe-action-desc"></div>
+            </div>
+            <div class="wireframe-action-card">
+              <div class="wireframe-action-icon"></div>
+              <div class="wireframe-action-title"></div>
+              <div class="wireframe-action-desc"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Actual Design -->
+  <div class="screen-container">
+    <h2 class="screen-title">🎨 Actual Design</h2>
+    <div class="phone-container">
+      <div class="phone-screen actual-screen">
+        <div class="actual-header">
+          <div class="actual-notification">
+            <ion-icon name="notifications-outline" style="color: white; font-size: 24px;"></ion-icon>
+          </div>
+          
+          <div class="actual-welcome">Welcome back! <span style="font-size: 20px;">👋</span></div>
+          <div class="actual-name">Kofi</div>
+          <div class="actual-subtitle">Ready to study smarter today?</div>
+          
+          <div class="actual-stats">
+            <div class="actual-stat-card">
+              <div class="actual-stat-icon">
+                <ion-icon name="people-outline"></ion-icon>
+              </div>
+              <div class="actual-stat-number">3</div>
+              <div class="actual-stat-label">Study Groups</div>
+            </div>
+            
+            <div class="actual-stat-card">
+              <div class="actual-stat-icon">
+                <ion-icon name="calendar-outline"></ion-icon>
+              </div>
+              <div class="actual-stat-number">12</div>
+              <div class="actual-stat-label">Sessions</div>
+            </div>
+            
+            <div class="actual-stat-card">
+              <div class="actual-stat-icon">
+                <ion-icon name="heart-outline"></ion-icon>
+              </div>
+              <div class="actual-stat-number">8</div>
+              <div class="actual-stat-label">Partners</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="actual-content">
+          <div class="actual-section">
+            <div class="actual-section-header">
+              <div>
+                <div class="actual-section-title">Study Partner Matches</div>
+                <div class="actual-section-subtitle">2 perfect matches found</div>
+              </div>
+              <div class="actual-see-all">See all</div>
+            </div>
+            
+            <div class="actual-partner-card">
+              <div class="actual-avatar online">MO</div>
+              <div class="actual-partner-info">
+                <div class="actual-partner-header">
+                  <div class="actual-partner-name">Michael Owusu</div>
+                  <div class="actual-online-status">• Online</div>
+                </div>
+                <div class="actual-partner-tags">
+                  <div class="actual-tag">DCIT 302</div>
+                  <div class="actual-tag green">DCIT 301</div>
+                </div>
+                <div class="actual-partner-prefs">Prefers: Group Study, Library</div>
+              </div>
+              <div class="actual-message-btn">
+                <ion-icon name="chatbubble-outline" style="color: #3b82f6; font-size: 20px;"></ion-icon>
+              </div>
+              <button class="actual-invite-btn">Invite</button>
+            </div>
+            
+            <div class="actual-partner-card">
+              <div class="actual-avatar">JB</div>
+              <div class="actual-partner-info">
+                <div class="actual-partner-header">
+                  <div class="actual-partner-name">Jennifer Boateng</div>
+                </div>
+                <div class="actual-partner-tags">
+                  <div class="actual-tag green">DCIT 301</div>
+                  <div class="actual-tag">DCIT 303</div>
+                </div>
+                <div class="actual-partner-prefs">Prefers: One-on-One, Online</div>
+              </div>
+              <div class="actual-message-btn">
+                <ion-icon name="chatbubble-outline" style="color: #3b82f6; font-size: 20px;"></ion-icon>
+              </div>
+              <button class="actual-invite-btn">Invite</button>
+            </div>
+          </div>
+          
+          <div class="actual-section">
+            <div class="actual-section-title" style="margin-bottom: 16px;">Quick Actions</div>
+            
+            <div class="actual-quick-actions">
+              <div class="actual-action-card" onclick="findPartners()">
+                <div class="actual-action-icon search">
+                  <ion-icon name="search-outline"></ion-icon>
+                </div>
+                <div class="actual-action-title">Find Partners</div>
+                <div class="actual-action-desc">Discover study buddies</div>
+              </div>
+              
+              <div class="actual-action-card" onclick="createGroup()">
+                <div class="actual-action-icon group">
+                  <ion-icon name="people-outline"></ion-icon>
+                </div>
+                <div class="actual-action-title">Create Group</div>
+                <div class="actual-action-desc">Start a study group</div>
+              </div>
+              
+              <div class="actual-action-card" onclick="scheduleSession()">
+                <div class="actual-action-icon schedule">
+                  <ion-icon name="calendar-outline"></ion-icon>
+                </div>
+                <div class="actual-action-title">Schedule Session</div>
+                <div class="actual-action-desc">Book study time</div>
+              </div>
+              
+              <div class="actual-action-card" onclick="myCourses()">
+                <div class="actual-action-icon courses">
+                  <ion-icon name="library-outline"></ion-icon>
+                </div>
+                <div class="actual-action-title">My Courses</div>
+                <div class="actual-action-desc">Manage subjects</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <script>
+    let isDark = false;
+    
+    function toggleTheme() {
+      isDark = !isDark;
+      const toggle = document.querySelector('.theme-toggle');
+      
+      if (isDark) {
+        document.body.style.background = 'linear-gradient(135deg, #1a1a2e 0%, #16213e 100%)';
+        toggle.textContent = '☀️';
+        
+        // Update actual design for lighter dark mode
+        const actualScreen = document.querySelector('.actual-screen');
+        actualScreen.style.background = '#111827';
+        
+        const partnerCards = document.querySelectorAll('.actual-partner-card');
+        partnerCards.forEach(card => {
+          card.style.background = '#374151';
+        });
+        
+        const actionCards = document.querySelectorAll('.actual-action-card');
+        actionCards.forEach(card => {
+          card.style.background = '#374151';
+        });
+      } else {
+        document.body.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+        toggle.textContent = '🌙';
+        
+        // Reset actual design for original dark mode
+        const actualScreen = document.querySelector('.actual-screen');
+        actualScreen.style.background = '#000000';
+        
+        const partnerCards = document.querySelectorAll('.actual-partner-card');
+        partnerCards.forEach(card => {
+          card.style.background = '#1f2937';
+        });
+        
+        const actionCards = document.querySelectorAll('.actual-action-card');
+        actionCards.forEach(card => {
+          card.style.background = '#1f2937';
+        });
+      }
+    }
+    
+    // Quick Actions Functions
+    function findPartners() {
+      alert('🔍 Find Partners\n\n(In the real app, this would navigate to the search/matches screen)');
+    }
+    
+    function createGroup() {
+      alert('👥 Create Group\n\n(In the real app, this would open the create group form)');
+    }
+    
+    function scheduleSession() {
+      alert('📅 Schedule Session\n\n(In the real app, this would open the scheduling interface)');
+    }
+    
+    function myCourses() {
+      alert('📚 My Courses\n\n(In the real app, this would show the courses management screen)');
+    }
+    
+    // Add some interactivity to cards
+    document.addEventListener('DOMContentLoaded', function() {
+      const partnerCards = document.querySelectorAll('.actual-partner-card');
+      partnerCards.forEach(card => {
+        card.addEventListener('click', function(e) {
+          if (!e.target.closest('button') && !e.target.closest('.actual-message-btn')) {
+            alert('👋 Partner Profile\n\n(In the real app, this would show the full partner profile)');
+          }
+        });
+      });
+      
+      // Invite button functionality
+      const inviteButtons = document.querySelectorAll('.actual-invite-btn');
+      inviteButtons.forEach(btn => {
+        btn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          this.textContent = 'Invited!';
+          this.style.background = '#10b981';
+          setTimeout(() => {
+            this.textContent = 'Invite';
+            this.style.background = '#3b82f6';
+          }, 2000);
+        });
+      });
+      
+      // Message button functionality
+      const messageButtons = document.querySelectorAll('.actual-message-btn');
+      messageButtons.forEach(btn => {
+        btn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          alert('💬 Opening Chat\n\n(In the real app, this would open the chat with this partner)');
+        });
+      });
+    });
+  </script>
+</body>
+</html>

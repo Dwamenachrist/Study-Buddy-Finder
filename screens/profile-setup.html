@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Buddy - Profile Setup</title>
+  
+  <!-- Ionicons CDN -->
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    :root {
+      /* Light Mode Colors */
+      --background: #f8f9fa;
+      --foreground: #333;
+      --card: #ffffff;
+      --primary: #007bff;
+      --primary-dark: #0056b3;
+      --grey: #6c757d;
+      --grey5: #dee2e6;
+      --grey6: #e9ecef;
+      --border: #e9ecef;
+      --error: #dc3545;
+      --success: #28a745;
+    }
+    
+    [data-theme="dark"] {
+      /* Dark Mode Colors */
+      --background: #1a1a1a;
+      --foreground: #ffffff;
+      --card: #2d2d2d;
+      --primary: #007bff;
+      --primary-dark: #0056b3;
+      --grey: #8e8e93;
+      --grey5: #48484a;
+      --grey6: #3a3a3c;
+      --border: #48484a;
+      --error: #ff453a;
+      --success: #30d158;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+      gap: 40px;
+    }
+    
+    .screen-container { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+    .screen-title { color: #fff; font-weight: 800; text-shadow: 0 2px 8px rgba(0,0,0,0.25); }
+    
+    .phone-container {
+      width: 375px;
+      height: 1800px;
+      background: #000;
+      border-radius: 40px;
+      padding: 8px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      position: relative;
+    }
+    
+    .phone-container::before {
+      content: '';
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 150px;
+      height: 30px;
+      background: #000;
+      border-radius: 0 0 15px 15px;
+      z-index: 10;
+    }
+    
+    .phone-screen {
+      width: 100%;
+      height: 100%;
+      background: #0b1220;
+      border-radius: 32px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Wireframe */
+    .wireframe-screen { background: #ffffff; padding: 20px; display: flex; flex-direction: column; overflow: visible; }
+    .wf-header { margin-top: 56px; }
+    .wf-title { width: 220px; height: 22px; background: #000; }
+    .wf-sub { width: 260px; height: 16px; background: #666; margin-top: 8px; }
+    .wf-progress { margin-top: 14px; height: 6px; border: 2px solid #000; border-radius: 6px; }
+    .wf-avatar-wrap { display: flex; flex-direction: column; align-items: center; margin: 22px 0; }
+    .wf-avatar { width: 120px; height: 120px; border: 2px solid #000; border-radius: 60px; position: relative; }
+    .wf-cam { position: absolute; right: -4px; bottom: -4px; width: 26px; height: 26px; background: #000; border-radius: 50%; }
+    .wf-add-photo { width: 160px; height: 40px; border: 2px solid #000; border-radius: 12px; }
+    .wf-section-title { width: 200px; height: 18px; background: #000; margin: 18px 0 10px; }
+    .wf-input { height: 50px; border: 2px solid #000; border-radius: 12px; }
+    .wf-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .wf-chip { width: 110px; height: 34px; border: 2px solid #000; border-radius: 999px; background: #f0f0f0; }
+    .wf-textarea { height: 120px; border: 2px solid #000; border-radius: 14px; background: #f7f7f7; margin-top: 8px; }
+    .wf-primary { height: 48px; border: 2px solid #000; border-radius: 12px; margin-top: 16px; }
+    .wf-skip { width: 120px; height: 20px; background: #666; border-radius: 6px; align-self: center; margin-top: 8px; }
+    
+    /* Status Bar */
+    .status-bar {
+      background: transparent;
+      color: var(--foreground);
+      padding: 12px 20px 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 17px;
+      font-weight: 600;
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 5;
+    }
+    
+    .status-left {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    
+    .status-right {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    
+    .signal-bars {
+      display: flex;
+      gap: 2px;
+      align-items: flex-end;
+    }
+    
+    .signal-bar {
+      width: 3px;
+      background: var(--foreground);
+      border-radius: 1px;
+    }
+    
+    .signal-bar:nth-child(1) { height: 4px; }
+    .signal-bar:nth-child(2) { height: 6px; }
+    .signal-bar:nth-child(3) { height: 8px; }
+    .signal-bar:nth-child(4) { height: 10px; }
+    
+    .battery {
+      width: 24px;
+      height: 12px;
+      border: 1px solid var(--foreground);
+      border-radius: 2px;
+      position: relative;
+      margin-left: 4px;
+    }
+    
+    .battery::after {
+      content: '';
+      position: absolute;
+      right: -3px;
+      top: 3px;
+      width: 2px;
+      height: 6px;
+      background: var(--foreground);
+      border-radius: 0 1px 1px 0;
+    }
+    
+    .battery-fill {
+      position: absolute;
+      top: 1px;
+      left: 1px;
+      bottom: 1px;
+      width: 80%;
+      background: var(--foreground);
+      border-radius: 1px;
+    }
+    
+    /* Content */
+    .content {
+      padding-top: 60px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    /* Header */
+    .header {
+      background: #0f172a;
+      padding: 60px 20px 20px;
+      border-bottom: 1px solid #1f2937;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+    
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    
+    .back-btn {
+      width: 40px;
+      height: 40px;
+      background: var(--grey6);
+      border: none;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: var(--foreground);
+      cursor: pointer;
+    }
+    
+    .header-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--foreground);
+      margin-bottom: 4px;
+    }
+    
+    .header-subtitle {
+      color: var(--grey);
+      font-size: 1rem;
+    }
+    
+    .progress-container {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .progress-bar {
+      flex: 1;
+      background: var(--grey6);
+      height: 4px;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    
+    .progress-fill {
+      background: var(--primary);
+      height: 100%;
+      border-radius: 2px;
+      transition: width 0.3s ease;
+    }
+    
+    .progress-text {
+      font-size: 12px;
+      color: var(--grey);
+    }
+    
+    /* Scrollable Content */
+    .scrollable-content {
+      flex: 1;
+      overflow: visible; /* No scrolling for Figma export */
+      padding: 20px;
+    }
+    
+    /* Avatar Section */
+    .avatar-section {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    
+    .avatar-container {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 16px;
+    }
+    
+    .avatar-large {
+      width: 130px;
+      height: 130px;
+      border-radius: 65px;
+      background: #3b82f6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 42px;
+      font-weight: 700;
+      box-shadow: 0 8px 16px rgba(0,123,255,0.3);
+    }
+    
+    .camera-btn {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 34px;
+      height: 34px;
+      background: #0f172a;
+      border: 1px solid #1f2937;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      color: #60a5fa;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+    
+    /* Buttons */
+    .btn {
+      width: 100%;
+      padding: 16px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 16px;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+      margin-bottom: 12px;
+      font-family: inherit;
+    }
+    
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0,123,255,0.3);
+    }
+    
+    .btn-primary:disabled {
+      background: var(--grey5);
+      color: var(--grey);
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+    
+    .btn-secondary {
+      background: var(--grey6);
+      color: var(--foreground);
+      border: 1px solid var(--border);
+      width: auto;
+      display: inline-flex;
+      padding: 8px 16px;
+    }
+    
+    /* Sections */
+    .section {
+      margin-bottom: 32px;
+    }
+    
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--foreground);
+      margin-bottom: 16px;
+    }
+    
+    /* Form Elements */
+    .form-group {
+      margin-bottom: 16px;
+    }
+    
+    .form-label {
+      display: block;
+      font-weight: 600;
+      color: var(--foreground);
+      margin-bottom: 8px;
+      font-size: 16px;
+    }
+    
+    .form-input {
+      width: 100%;
+      padding: 14px 48px 14px 16px;
+      border: 1px solid #1f2937;
+      border-radius: 12px;
+      font-size: 16px;
+      background: #0b1220;
+      color: #e5e7eb;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+    
+    .input-with-icon {
+      position: relative;
+    }
+    
+    .input-icon {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--grey);
+      font-size: 20px;
+    }
+    
+    .input-with-icon .form-input {
+      padding-left: 48px;
+    }
+    
+    .form-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(0,123,255,0.1);
+    }
+    
+    .form-input::placeholder {
+      color: var(--grey);
+    }
+    
+    .form-textarea {
+      width: 100%;
+      padding: 16px;
+      border: 1px solid #1f2937;
+      border-radius: 12px;
+      font-size: 16px;
+      background: #0f172a;
+      color: #e5e7eb;
+      resize: none;
+      min-height: 120px;
+      font-family: inherit;
+    }
+    
+    /* Chips */
+    .chips-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 16px;
+      background: #111827;
+      border: 1px solid #1f2937;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      color: #e5e7eb;
+    }
+    
+    .chip.selected {
+      background: #3b82f6;
+      color: #fff;
+      border-color: #3b82f6;
+    }
+    
+    .chip:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    
+    /* Year Selection - Horizontal Scroll */
+    .year-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 0;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    
+    .year-scroll::-webkit-scrollbar {
+      display: none;
+    }
+    
+    .year-chip {
+      display: flex;
+      align-items: center;
+      padding: 10px 16px;
+      background: #0b1220;
+      border: 1px solid #1f2937;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      color: #e5e7eb;
+      white-space: nowrap;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
+    
+    .year-chip.selected {
+      background: #3b82f6;
+      color: #fff;
+      border-color: #3b82f6;
+      box-shadow: 0 2px 4px rgba(0,123,255,0.2);
+    }
+    
+    /* Skip Button */
+    .skip-btn {
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-weight: 600;
+      padding: 12px;
+      cursor: pointer;
+      text-align: center;
+      width: 100%;
+      font-size: 16px;
+    }
+    
+    /* Error Message */
+    .error-message {
+      background: rgba(220, 53, 69, 0.1);
+      border: 1px solid var(--error);
+      color: var(--error);
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    
+    
+    /* Loading State */
+    .loading {
+      opacity: 0.7;
+      pointer-events: none;
+    }
+    
+    .spinner {
+      width: 20px;
+      height: 20px;
+      border: 2px solid transparent;
+      border-top: 2px solid currentColor;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body data-theme="dark">
+  <!-- Wireframe Side -->
+  <div class="screen-container">
+    <div class="screen-title">📐 Wireframe</div>
+    <div class="phone-container">
+      <div class="phone-screen wireframe-screen">
+        <div class="wf-header">
+          <div class="wf-title"></div>
+          <div class="wf-sub"></div>
+          <div class="wf-progress"></div>
+        </div>
+        <div class="wf-avatar-wrap">
+          <div class="wf-avatar"><div class="wf-cam"></div></div>
+          <div class="wf-add-photo"></div>
+        </div>
+        <div class="wf-section-title"></div>
+        <div class="wf-input"></div>
+        <div class="wf-section-title"></div>
+        <div class="wf-chips">
+          <div class="wf-chip"></div><div class="wf-chip"></div><div class="wf-chip"></div><div class="wf-chip"></div>
+        </div>
+        <div class="wf-section-title"></div>
+        <div class="wf-chips">
+          <div class="wf-chip"></div><div class="wf-chip"></div><div class="wf-chip"></div><div class="wf-chip"></div><div class="wf-chip"></div>
+        </div>
+        <div class="wf-section-title"></div>
+        <div class="wf-textarea"></div>
+        <div class="wf-primary"></div>
+        <div class="wf-skip"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Actual Side -->
+  <div class="screen-container">
+    <div class="screen-title">🎨 Actual Design</div>
+    <div class="phone-container">
+      <div class="phone-screen">
+      <!-- Status Bar -->
+      <div class="status-bar">
+        <div class="status-left">
+          <span>9:41</span>
+        </div>
+        <div class="status-right">
+          <div class="signal-bars">
+            <div class="signal-bar"></div>
+            <div class="signal-bar"></div>
+            <div class="signal-bar"></div>
+            <div class="signal-bar"></div>
+          </div>
+          <span>100%</span>
+          <div class="battery">
+            <div class="battery-fill"></div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="content">
+        <!-- Header -->
+        <div class="header">
+          <div class="header-nav">
+            <button class="back-btn" onclick="goBack()">
+              <ion-icon name="chevron-back-outline"></ion-icon>
+            </button>
+            <div>
+              <div class="header-title">Complete Your Profile</div>
+              <div class="header-subtitle">Help others find you as a study partner</div>
+            </div>
+          </div>
+          
+          <div class="progress-container">
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 25%;"></div>
+            </div>
+            <span class="progress-text">Step 1 of 2</span>
+          </div>
+        </div>
+        
+        <!-- Scrollable Content -->
+        <div class="scrollable-content">
+          <!-- Error Message -->
+          <div class="error-message" id="error-message" style="display: none;">
+            <ion-icon name="alert-circle-outline"></ion-icon>
+            <span id="error-text"></span>
+          </div>
+          
+          <!-- Avatar Section -->
+          <div class="avatar-section">
+            <div class="avatar-container">
+              <div class="avatar-large" id="avatar">
+                <span id="avatar-initials">CK</span>
+              </div>
+              <button class="camera-btn" onclick="selectPhoto()">
+                <ion-icon name="camera-outline"></ion-icon>
+              </button>
+            </div>
+            <button class="btn btn-secondary">
+              <ion-icon name="image-outline"></ion-icon>
+              Add Photo
+            </button>
+          </div>
+          
+          <!-- Personal Information -->
+          <div class="section">
+            <div class="section-title">Personal Information</div>
+            <div class="form-group">
+              <label class="form-label">Full Name</label>
+              <div class="input-with-icon">
+                <input type="text" class="form-input" id="fullName" placeholder="Enter your full name" value="Christian Kwasi">
+                <ion-icon name="person-outline" class="input-icon"></ion-icon>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Academic Information -->
+          <div class="section">
+            <div class="section-title">Academic Information</div>
+            
+            <div class="form-group">
+              <label class="form-label">Year of Study</label>
+              <div class="year-scroll" id="year-container">
+                <div class="year-chip" onclick="selectYear('First Year')">First Year</div>
+                <div class="year-chip" onclick="selectYear('Second Year')">Second Year</div>
+                <div class="year-chip selected" onclick="selectYear('Third Year')">Third Year</div>
+                <div class="year-chip" onclick="selectYear('Fourth Year')">Fourth Year</div>
+                <div class="year-chip" onclick="selectYear('Fifth Year')">Fifth Year</div>
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label">Department</label>
+              <div class="chips-container" id="department-container">
+                <div class="chip selected" onclick="selectDepartment('Computer Science')">Computer Science</div>
+                <div class="chip" onclick="selectDepartment('Engineering')">Engineering</div>
+                <div class="chip" onclick="selectDepartment('Business')">Business</div>
+                <div class="chip" onclick="selectDepartment('Arts')">Arts</div>
+                <div class="chip" onclick="selectDepartment('Science')">Science</div>
+                <div class="chip" onclick="selectDepartment('Medicine')">Medicine</div>
+                <div class="chip" onclick="selectDepartment('Law')">Law</div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Study Preferences -->
+          <div class="section">
+            <div class="section-title">Study Preferences</div>
+            <p style="font-size: 14px; color: var(--grey); margin-bottom: 12px;">Select your preferred study methods</p>
+            <div class="chips-container" id="preferences-container">
+              <div class="chip selected" onclick="togglePreference('Group Study')">Group Study</div>
+              <div class="chip selected" onclick="togglePreference('Library')">Library</div>
+              <div class="chip selected" onclick="togglePreference('Evenings')">Evenings</div>
+              <div class="chip" onclick="togglePreference('One-on-One')">One-on-One</div>
+              <div class="chip" onclick="togglePreference('Online Study')">Online Study</div>
+            </div>
+          </div>
+          
+          <!-- About Me -->
+          <div class="section">
+            <div class="section-title">About Me</div>
+            <textarea class="form-textarea" id="about" placeholder="Tell others about your study style and goals..."></textarea>
+          </div>
+          
+          <!-- Action Buttons -->
+          <div style="margin-top: 20px;">
+            <button class="btn btn-primary" id="save-btn" onclick="saveProfile()">
+              <ion-icon name="checkmark-outline" id="save-icon"></ion-icon>
+              <span id="save-text">Save Profile</span>
+            </button>
+            
+            <button class="skip-btn" onclick="skipProfile()">Skip for now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <script>
+    let currentTheme = 'light';
+    let selectedYear = 'Third Year';
+    let selectedDepartment = 'Computer Science';
+    let selectedPreferences = ['Group Study', 'Library', 'Evenings'];
+    
+    function toggleTheme() {
+      currentTheme = currentTheme === 'light' ? 'dark' : 'light';
+      document.body.setAttribute('data-theme', currentTheme);
+      
+      const icon = document.getElementById('theme-icon');
+      icon.setAttribute('name', currentTheme === 'light' ? 'moon-outline' : 'sunny-outline');
+    }
+    
+    function updateInitials() {
+      const fullName = document.getElementById('fullName').value;
+      const initials = fullName.split(' ').map(n => n[0]).join('').toUpperCase() || 'U';
+      document.getElementById('avatar-initials').textContent = initials;
+    }
+    
+    function selectYear(year) {
+      selectedYear = year;
+      
+      // Update UI
+      const chips = document.querySelectorAll('#year-container .year-chip');
+      chips.forEach(chip => {
+        chip.classList.remove('selected');
+        if (chip.textContent === year) {
+          chip.classList.add('selected');
+        }
+      });
+    }
+    
+    function selectDepartment(department) {
+      selectedDepartment = department;
+      
+      // Update UI
+      const chips = document.querySelectorAll('#department-container .chip');
+      chips.forEach(chip => {
+        chip.classList.remove('selected');
+        if (chip.textContent === department) {
+          chip.classList.add('selected');
+        }
+      });
+    }
+    
+    function togglePreference(preference) {
+      const index = selectedPreferences.indexOf(preference);
+      
+      if (index > -1) {
+        selectedPreferences.splice(index, 1);
+      } else {
+        selectedPreferences.push(preference);
+      }
+      
+      // Update UI
+      const chips = document.querySelectorAll('#preferences-container .chip');
+      chips.forEach(chip => {
+        chip.classList.remove('selected');
+        if (selectedPreferences.includes(chip.textContent)) {
+          chip.classList.add('selected');
+        }
+      });
+    }
+    
+    function showError(message) {
+      const errorMessage = document.getElementById('error-message');
+      const errorText = document.getElementById('error-text');
+      errorText.textContent = message;
+      errorMessage.style.display = 'flex';
+    }
+    
+    function hideError() {
+      const errorMessage = document.getElementById('error-message');
+      errorMessage.style.display = 'none';
+    }
+    
+    function setLoading(loading) {
+      const saveBtn = document.getElementById('save-btn');
+      const saveIcon = document.getElementById('save-icon');
+      const saveText = document.getElementById('save-text');
+      
+      if (loading) {
+        saveBtn.classList.add('loading');
+        saveBtn.disabled = true;
+        saveIcon.setAttribute('name', 'refresh-outline');
+        saveIcon.style.animation = 'spin 1s linear infinite';
+        saveText.textContent = 'Saving Profile...';
+      } else {
+        saveBtn.classList.remove('loading');
+        saveBtn.disabled = false;
+        saveIcon.setAttribute('name', 'checkmark-outline');
+        saveIcon.style.animation = 'none';
+        saveText.textContent = 'Save Profile';
+      }
+    }
+    
+    function validateForm() {
+      const fullName = document.getElementById('fullName').value.trim();
+      
+      if (fullName.length < 2) {
+        showError('Please enter your full name');
+        return false;
+      }
+      
+      if (!selectedYear) {
+        showError('Please select your year of study');
+        return false;
+      }
+      
+      if (!selectedDepartment) {
+        showError('Please select your department');
+        return false;
+      }
+      
+      return true;
+    }
+    
+    function saveProfile() {
+      hideError();
+      
+      if (!validateForm()) {
+        return;
+      }
+      
+      setLoading(true);
+      
+      // Simulate API call
+      setTimeout(() => {
+        setLoading(false);
+        alert('Profile saved successfully! Redirecting to course selection...');
+      }, 2000);
+    }
+    
+    function skipProfile() {
+      if (confirm('Are you sure you want to skip profile setup? You can complete it later.')) {
+        alert('Redirecting to home screen...');
+      }
+    }
+    
+    function selectPhoto() {
+      alert('Photo selection would open here in the real app');
+    }
+    
+    function goBack() {
+      alert('Going back to authentication...');
+    }
+    
+    // Update initials when name changes
+    document.getElementById('fullName').addEventListener('input', updateInitials);
+    
+    // Initialize
+    updateInitials();
+  </script>
+</body>
+</html>
+
+

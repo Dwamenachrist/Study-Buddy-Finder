@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Select Your Courses - HTML Screen</title>
+
+  <!-- Ionicons -->
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      padding: 24px;
+    }
+
+    .screen-container { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+    .screen-title { color: #fff; font-weight: 800; text-shadow: 0 2px 8px rgba(0,0,0,0.25); }
+
+    .phone-container {
+      width: 375px;
+      height: 1850px; /* Extended; non-scrollable for Figma */
+      background: #000;
+      border-radius: 40px;
+      padding: 8px;
+      position: relative;
+      box-shadow: 0 24px 48px rgba(0,0,0,0.35);
+    }
+    .phone-container::before { content: ''; position: absolute; top: 8px; left: 50%; transform: translateX(-50%); width: 150px; height: 30px; background: #000; border-radius: 0 0 16px 16px; z-index: 2; }
+    .phone-screen { width: 100%; height: 100%; border-radius: 32px; overflow: hidden; position: relative; }
+
+    /* Wireframe */
+    .wireframe-screen { background: #ffffff; padding: 20px; display: flex; flex-direction: column; overflow: visible; }
+    .wf-header { margin-top: 56px; }
+    .wf-title { width: 220px; height: 22px; background: #000; }
+    .wf-sub { width: 260px; height: 16px; background: #666; margin-top: 8px; }
+    .wf-progress { margin-top: 14px; height: 6px; border: 2px solid #000; border-radius: 6px; position: relative; }
+    .wf-card { margin-top: 20px; border: 2px solid #000; border-radius: 18px; padding: 16px; }
+    .wf-label { width: 140px; height: 14px; background: #000; margin-bottom: 8px; }
+    .wf-input { height: 50px; border: 2px solid #000; border-radius: 14px; margin-bottom: 14px; }
+    .wf-add-btn { height: 46px; border: 2px solid #000; border-radius: 999px; margin-top: 8px; }
+    .wf-section-title { width: 200px; height: 18px; background: #000; margin: 20px 0 10px; }
+    .wf-empty { height: 160px; border: 2px dashed #000; border-radius: 18px; }
+    .wf-pop-card { margin-top: 12px; border: 2px solid #000; border-radius: 16px; padding: 12px; height: 86px; }
+    .wf-cta { position: absolute; left: 20px; right: 20px; bottom: 24px; height: 54px; border: 2px solid #000; border-radius: 999px; }
+
+    /* Actual */
+    .actual-screen { background: #0b1220; padding: 0; display: flex; flex-direction: column; overflow: visible; }
+    .header { padding: 16px; padding-top: 56px; background: #0f172a; }
+    .title-row { display: flex; align-items: center; gap: 10px; }
+    .back { color: #9ca3af; font-size: 22px; }
+    .title-box { display: flex; flex-direction: column; }
+    .title { color: #ffffff; font-weight: 900; font-size: 26px; letter-spacing: .2px; }
+    .subtitle { color: #9ca3af; }
+    .progress { height: 6px; background: #0b1220; border: 1px solid #1f2937; border-radius: 999px; margin-top: 14px; position: relative; }
+    .progress .bar { position: absolute; inset: 0; width: 70%; background: #3b82f6; border-radius: 999px; }
+    .step { color: #9ca3af; font-size: 12px; position: absolute; right: 16px; transform: translateY(-18px); }
+
+    .add-card { margin: 18px 16px; background: #0f172a; border: 1px solid #1f2937; border-radius: 18px; padding: 16px; }
+    .section { color: #ffffff; font-weight: 900; font-size: 18px; margin: 12px 16px 6px; }
+    .label { color: #9ca3af; margin: 10px 0 6px; }
+    .input { background: #0b1220; border: 1px solid #1f2937; color: #e5e7eb; border-radius: 14px; height: 52px; display: flex; align-items: center; gap: 10px; padding: 0 12px; }
+    .input input { flex: 1; background: transparent; border: none; outline: none; color: #e5e7eb; font-size: 15px; }
+    .icon { color: #60a5fa; font-size: 20px; }
+    .add-btn { margin-top: 12px; background: #0b1220; border: 1px solid #1f2937; color: #9ca3af; height: 48px; border-radius: 999px; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 800; }
+
+    .empty-wrap { margin: 10px 16px; background: #0f172a; border: 1px dashed #1f2937; border-radius: 18px; padding: 24px; color: #9ca3af; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+
+    .hint { color: #9ca3af; margin: 0 16px 8px; }
+
+    .pop-card { margin: 12px 16px 0; background: #0f172a; border: 1px solid #1f2937; border-radius: 18px; padding: 12px; display: flex; align-items: center; gap: 12px; }
+    .pop-ico { width: 54px; height: 54px; border-radius: 16px; display: flex; align-items: center; justify-content: center; color: #0b1220; font-size: 24px; }
+    .ico-yellow { background: #f59e0b; }
+    .ico-pink { background: #fda4af; }
+    .ico-mint { background: #a7f3d0; }
+    .pop-mid { flex: 1; }
+    .pop-title { color: #ffffff; font-weight: 900; }
+    .pop-sub { color: #9ca3af; font-size: 13px; }
+    .pill { height: 18px; width: 120px; background: #2563eb; border-radius: 999px; }
+    .pop-actions { margin-left: auto; }
+    .add { background: #3b82f6; color: #fff; border: none; border-radius: 999px; padding: 10px 16px; font-weight: 800; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 8px 20px rgba(59,130,246,.35); }
+
+    .cta { position: absolute; left: 16px; right: 16px; bottom: 16px; height: 56px; background: #0f172a; border: 1px solid #1f2937; border-radius: 999px; display: flex; align-items: center; justify-content: center; color: #6b7280; font-weight: 800; gap: 8px; }
+    .cta.enabled { background: #3b82f6; color: #fff; border-color: #3b82f6; }
+
+    /* Theme toggle */
+    .theme-toggle { position: fixed; top: 20px; right: 20px; width: 50px; height: 50px; border-radius: 50%; border: none; color: #fff; background: rgba(255,255,255,0.2); backdrop-filter: blur(10px); cursor: pointer; font-size: 22px; display: flex; align-items: center; justify-content: center; z-index: 5; }
+
+    @media (max-width: 768px) {
+      body { flex-direction: column; gap: 24px; }
+      .phone-container { width: 300px; height: 1700px; }
+    }
+  </style>
+</head>
+<body>
+  <button class="theme-toggle" onclick="toggleTheme()" title="Toggle Theme">🌙</button>
+
+  <!-- Wireframe -->
+  <div class="screen-container">
+    <div class="screen-title">📐 Wireframe</div>
+    <div class="phone-container">
+      <div class="phone-screen wireframe-screen">
+        <div class="wf-header">
+          <div class="wf-title"></div>
+          <div class="wf-sub"></div>
+          <div class="wf-progress"></div>
+        </div>
+
+        <div class="wf-section-title"></div>
+        <div class="wf-card">
+          <div class="wf-label"></div>
+          <div class="wf-input"></div>
+          <div class="wf-label" style="margin-top:6px"></div>
+          <div class="wf-input"></div>
+          <div class="wf-add-btn"></div>
+        </div>
+
+        <div class="wf-section-title"></div>
+        <div class="wf-empty"></div>
+
+        <div class="wf-section-title"></div>
+        <div class="wf-pop-card"></div>
+        <div class="wf-pop-card"></div>
+        <div class="wf-pop-card"></div>
+
+        <div class="wf-cta"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Actual -->
+  <div class="screen-container">
+    <div class="screen-title">🎨 Actual Design</div>
+    <div class="phone-container">
+      <div class="phone-screen actual-screen">
+        <div class="header">
+          <div class="title-row">
+            <ion-icon class="back" name="chevron-back-outline"></ion-icon>
+            <div class="title-box">
+              <div class="title">Select Your Courses</div>
+              <div class="subtitle">Choose courses to find study partners</div>
+            </div>
+          </div>
+          <div class="progress"><div class="bar"></div></div>
+          <div class="step">Step 2 of 2</div>
+        </div>
+
+        <div class="section">Add Your Course</div>
+        <div class="add-card">
+          <div class="label">Course Code</div>
+          <div class="input"><ion-icon class="icon" name="school-outline"></ion-icon><input id="codeInput" placeholder="e.g., DCIT 302"/></div>
+          <div class="label">Course Name</div>
+          <div class="input"><ion-icon class="icon" name="book-outline"></ion-icon><input id="nameInput" placeholder="e.g., Human Computer"/></div>
+          <button id="addCourseBtn" class="add-btn"><ion-icon name="add-outline"></ion-icon> Add Course</button>
+        </div>
+
+        <div class="section">Your Courses (0)</div>
+        <div id="yourCourses" class="empty-wrap">
+          <ion-icon name="school-outline" style="font-size:26px"></ion-icon>
+          <div>No courses added yet</div>
+          <div style="font-size:13px">Add your courses to find study partners</div>
+        </div>
+
+        <div class="section">Popular Courses</div>
+        <div class="hint">Courses other students are taking</div>
+
+        <div class="pop-card" data-course="DCIT 304|Computer Networks">
+          <div class="pop-ico ico-yellow"><ion-icon name="laptop-outline"></ion-icon></div>
+          <div class="pop-mid">
+            <div class="pop-title">DCIT 304</div>
+            <div class="pop-sub">Computer Networks</div>
+          </div>
+          <div class="pill"></div>
+          <div class="pop-actions"><button class="add"><ion-icon name="add-outline"></ion-icon> Add</button></div>
+        </div>
+
+        <div class="pop-card" data-course="DCIT 305|Web Development">
+          <div class="pop-ico ico-pink"><ion-icon name="laptop-outline"></ion-icon></div>
+          <div class="pop-mid">
+            <div class="pop-title">DCIT 305</div>
+            <div class="pop-sub">Web Development</div>
+          </div>
+          <div class="pill"></div>
+          <div class="pop-actions"><button class="add"><ion-icon name="add-outline"></ion-icon> Add</button></div>
+        </div>
+
+        <div class="pop-card" data-course="MATH 201|Calculus II">
+          <div class="pop-ico ico-mint"><ion-icon name="calculator-outline"></ion-icon></div>
+          <div class="pop-mid">
+            <div class="pop-title">MATH 201</div>
+            <div class="pop-sub">Calculus II</div>
+          </div>
+          <div class="pill"></div>
+          <div class="pop-actions"><button class="add"><ion-icon name="add-outline"></ion-icon> Add</button></div>
+        </div>
+
+        <div id="cta" class="cta"><ion-icon name="checkmark"></ion-icon> Continue to App</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let alt = false;
+    function toggleTheme() {
+      alt = !alt;
+      document.body.style.background = alt
+        ? 'linear-gradient(135deg, #1a1a2e 0%, #16213e 100%)'
+        : 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+    }
+
+    const yourCourses = document.getElementById('yourCourses');
+    const cta = document.getElementById('cta');
+    const addCourseBtn = document.getElementById('addCourseBtn');
+    const codeInput = document.getElementById('codeInput');
+    const nameInput = document.getElementById('nameInput');
+
+    function enableCTA() {
+      cta.classList.add('enabled');
+      cta.innerHTML = '<ion-icon name="checkmark"></ion-icon> Continue to App';
+    }
+
+    function ensureCoursesContainer() {
+      if (yourCourses.classList.contains('empty-wrap')) {
+        yourCourses.classList.remove('empty-wrap');
+        yourCourses.style.border = 'none';
+        yourCourses.style.background = 'transparent';
+        yourCourses.innerHTML = '';
+      }
+    }
+
+    function addCourseRow(code, title) {
+      ensureCoursesContainer();
+      const row = document.createElement('div');
+      row.className = 'pop-card';
+      row.style.margin = '8px 0';
+      row.innerHTML = `
+        <div class="pop-ico ico-mint"><ion-icon name="laptop-outline"></ion-icon></div>
+        <div class="pop-mid">
+          <div class="pop-title">${code}</div>
+          <div class="pop-sub">${title}</div>
+        </div>
+        <div class="pop-actions"><button class="add" disabled style="opacity:.6">Added</button></div>
+      `;
+      yourCourses.appendChild(row);
+      enableCTA();
+      updateYourCoursesCount();
+    }
+
+    function updateYourCoursesCount() {
+      const sectionEls = document.querySelectorAll('.section');
+      const myCoursesTitle = Array.from(sectionEls).find(el => el.textContent.startsWith('Your Courses'));
+      if (myCoursesTitle) {
+        const count = yourCourses.children.length;
+        myCoursesTitle.textContent = `Your Courses (${count})`;
+      }
+    }
+
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('.add')) {
+        const card = e.target.closest('.pop-card');
+        const data = card.getAttribute('data-course');
+        if (data) {
+          const [code, title] = data.split('|');
+          addCourseRow(code, title);
+          const btn = card.querySelector('.add');
+          btn.textContent = 'Added';
+          btn.disabled = true;
+          btn.style.background = '#10b981';
+        }
+      }
+    });
+
+    addCourseBtn.addEventListener('click', () => {
+      const code = codeInput.value.trim();
+      const name = nameInput.value.trim();
+      if (!code || !name) return;
+      addCourseRow(code, name);
+      codeInput.value = '';
+      nameInput.value = '';
+    });
+  </script>
+</body>
+</html>
+
+
+
+
+

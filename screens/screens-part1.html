@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study Buddy Screens - Part 1 (Auth & Setup)</title>
+  
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #fff;
+      padding: 40px 20px;
+    }
+    
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    
+    h1 { 
+      font-size: 32px; 
+      font-weight: 900;
+      margin-bottom: 16px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    }
+    
+    .subtitle { 
+      font-size: 18px; 
+      opacity: 0.9;
+    }
+    
+    .screens-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(900px, 1fr));
+      gap: 40px;
+      max-width: 100%;
+    }
+    
+    .screen-card {
+      background: rgba(0,0,0,0.25);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 20px;
+      padding: 24px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 16px 40px rgba(0,0,0,.3);
+    }
+    
+    .screen-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      text-align: center;
+      color: #fff;
+    }
+    
+    iframe {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      background: #000;
+    }
+    
+    /* Dynamic Heights */
+    .splash iframe { height: 900px; }
+    .onboarding iframe { height: 900px; }
+    .auth iframe { height: 1000px; }
+    .signin iframe { height: 900px; }
+    .profile-setup iframe { height: 1900px; }
+    .course-selection iframe { height: 1900px; }
+    .home iframe { height: 1300px; }
+    
+    @media (max-width: 1000px) {
+      .screens-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Study Buddy - Part 1</h1>
+    <div class="subtitle">Auth Flow & Setup Screens (7 screens)</div>
+  </div>
+
+  <div class="screens-grid">
+    <div class="screen-card splash">
+      <div class="screen-title">01. Splash Screen</div>
+      <iframe src="./splash.html"></iframe>
+    </div>
+    
+    <div class="screen-card onboarding">
+      <div class="screen-title">02. Onboarding Screen</div>
+      <iframe src="./onboarding.html"></iframe>
+    </div>
+    
+    <div class="screen-card auth">
+      <div class="screen-title">03. Create Account (Auth)</div>
+      <iframe src="./auth.html"></iframe>
+    </div>
+    
+    <div class="screen-card signin">
+      <div class="screen-title">04. Sign In</div>
+      <iframe src="./signin.html"></iframe>
+    </div>
+    
+    <div class="screen-card profile-setup">
+      <div class="screen-title">05. Profile Setup</div>
+      <iframe src="./profile-setup.html"></iframe>
+    </div>
+    
+    <div class="screen-card course-selection">
+      <div class="screen-title">06. Course Selection</div>
+      <iframe src="./course-selection.html"></iframe>
+    </div>
+    
+    <div class="screen-card home">
+      <div class="screen-title">07. Home Dashboard</div>
+      <iframe src="./home.html"></iframe>
+    </div>
+  </div>
+
+  <script>
+    // Auto-resize iframes to their content
+    window.addEventListener('load', () => {
+      document.querySelectorAll('iframe').forEach(frame => {
+        frame.onload = () => {
+          try {
+            const doc = frame.contentDocument || frame.contentWindow.document;
+            const height = Math.max(
+              doc.body.scrollHeight,
+              doc.body.offsetHeight,
+              doc.documentElement.clientHeight,
+              doc.documentElement.scrollHeight,
+              doc.documentElement.offsetHeight
+            );
+            frame.style.height = height + 'px';
+            
+            // Remove scrollbars from embedded content
+            doc.documentElement.style.overflow = 'hidden';
+            doc.body.style.overflow = 'hidden';
+          } catch (e) {
+            console.log('Cross-origin restrictions prevent iframe resize');
+          }
+        };
+      });
+    });
+  </script>
+</body>
+</html>
+
+
+

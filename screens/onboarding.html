@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Buddy - Onboarding</title>
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+      gap: 40px;
+    }
+    
+    .screen-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+    
+    .screen-title {
+      color: #fff;
+      font-size: 1.5rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+    
+    .phone-container {
+      width: 375px;
+      height: 812px;
+      background: #000;
+      border-radius: 40px;
+      padding: 8px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      position: relative;
+    }
+    
+    .phone-container::before {
+      content: '';
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 150px;
+      height: 30px;
+      background: #000;
+      border-radius: 0 0 15px 15px;
+      z-index: 10;
+    }
+    
+    .phone-screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 32px;
+      overflow: hidden;
+      position: relative;
+    }
+    
+    /* Wireframe Screen */
+    .wireframe-screen {
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    
+    .wireframe-image-area {
+      height: 55%;
+      border: 2px solid #000;
+      border-bottom: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background: #f5f5f5;
+    }
+    
+    .wireframe-image-area::before {
+      content: 'ILLUSTRATION AREA';
+      font-size: 12px;
+      color: #666;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+    
+    .wireframe-image-placeholder {
+      width: 200px;
+      height: 150px;
+      border: 2px dashed #999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: absolute;
+    }
+    
+    .wireframe-image-placeholder::before {
+      content: 'IMAGE';
+      font-size: 10px;
+      color: #999;
+    }
+    
+    .wireframe-content-card {
+      position: absolute;
+      bottom: 120px;
+      left: 20px;
+      right: 20px;
+      height: 280px;
+      border: 2px solid #000;
+      border-radius: 12px;
+      background: #ffffff;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+    }
+    
+    .wireframe-title-area {
+      width: 200px;
+      height: 24px;
+      background: #000;
+      margin-bottom: 16px;
+      position: relative;
+    }
+    
+    .wireframe-title-area::before {
+      content: 'TITLE';
+      position: absolute;
+      top: -20px;
+      left: 0;
+      font-size: 10px;
+      color: #666;
+    }
+    
+    .wireframe-description {
+      width: 180px;
+      height: 48px;
+      background: #666;
+      margin-bottom: 24px;
+      position: relative;
+    }
+    
+    .wireframe-description::before {
+      content: 'DESCRIPTION';
+      position: absolute;
+      top: -18px;
+      left: 0;
+      font-size: 10px;
+      color: #999;
+    }
+    
+    .wireframe-button {
+      width: 100%;
+      height: 48px;
+      border: 2px solid #000;
+      border-radius: 8px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    
+    .wireframe-button::before {
+      content: 'BUTTON';
+      font-size: 12px;
+      color: #000;
+      font-weight: bold;
+    }
+    
+    .wireframe-footer {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 120px;
+      border-top: 2px solid #000;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px;
+    }
+    
+    .wireframe-dots {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    
+    .wireframe-dot {
+      width: 8px;
+      height: 8px;
+      border: 1px solid #000;
+      border-radius: 50%;
+      background: #ffffff;
+    }
+    
+    .wireframe-dot.active {
+      width: 32px;
+      border-radius: 4px;
+      background: #000;
+    }
+    
+    .wireframe-skip {
+      width: 60px;
+      height: 16px;
+      background: #666;
+      position: relative;
+    }
+    
+    .wireframe-skip::before {
+      content: 'SKIP';
+      position: absolute;
+      top: -18px;
+      left: 0;
+      font-size: 10px;
+      color: #999;
+    }
+    
+    /* Actual Design Screen */
+    .actual-screen {
+      background: #f8f9fa;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .actual-image-area {
+      height: 55%;
+      background: linear-gradient(135deg, #e8f4f8 0%, #f1f8fc 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .study-group-illustration {
+      width: 280px;
+      height: 200px;
+      background: linear-gradient(135deg, #fef3e2 0%, #fdf2e9 100%);
+      border-radius: 16px;
+      position: relative;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    
+    .study-group-illustration::before {
+      content: '';
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      width: 40px;
+      height: 30px;
+      background: #f97316;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      box-shadow: 60px 0 0 #f97316;
+    }
+    
+    .study-people {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 20px;
+      align-items: flex-end;
+    }
+    
+    .person {
+      width: 40px;
+      height: 60px;
+      position: relative;
+    }
+    
+    .person:nth-child(1) {
+      background: linear-gradient(to bottom, #8b5a3c 0%, #8b5a3c 30%, #dc2626 30%, #dc2626 100%);
+      border-radius: 20px 20px 8px 8px;
+    }
+    
+    .person:nth-child(2) {
+      background: linear-gradient(to bottom, #4a5568 0%, #4a5568 30%, #16a34a 30%, #16a34a 100%);
+      border-radius: 20px 20px 8px 8px;
+      height: 65px;
+    }
+    
+    .person:nth-child(3) {
+      background: linear-gradient(to bottom, #6b46c1 0%, #6b46c1 30%, #f59e0b 30%, #f59e0b 100%);
+      border-radius: 20px 20px 8px 8px;
+    }
+    
+    .person:nth-child(4) {
+      background: linear-gradient(to bottom, #be123c 0%, #be123c 30%, #0ea5e9 30%, #0ea5e9 100%);
+      border-radius: 20px 20px 8px 8px;
+      height: 55px;
+    }
+    
+    .table {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 12px;
+      background: #8b5a3c;
+      border-radius: 40px;
+    }
+    
+    .actual-content-card {
+      position: absolute;
+      bottom: 120px;
+      left: 20px;
+      right: 20px;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 280px;
+    }
+    
+    .actual-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #002147;
+      text-align: center;
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+    
+    .actual-description {
+      font-size: 1rem;
+      color: #6b7280;
+      text-align: center;
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+    
+    .actual-button {
+      width: 100%;
+      height: 48px;
+      background: #16a34a;
+      border: none;
+      border-radius: 12px;
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 8px rgba(22,163,74,0.3);
+    }
+    
+    .actual-button:hover {
+      background: #15803d;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(22,163,74,0.4);
+    }
+    
+    .actual-footer {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 120px;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px;
+    }
+    
+    .actual-dots {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    
+    .actual-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #d1d5db;
+      transition: all 0.3s ease;
+    }
+    
+    .actual-dot.active {
+      width: 32px;
+      height: 8px;
+      border-radius: 4px;
+      background: #002147;
+    }
+    
+    .actual-skip {
+      color: #002147;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 8px 4px;
+      transition: all 0.2s ease;
+    }
+    
+    .actual-skip:hover {
+      opacity: 0.7;
+    }
+    
+    /* Theme Toggle */
+    .theme-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: rgba(255,255,255,0.2);
+      border: none;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #fff;
+      font-size: 24px;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+    }
+    
+    .theme-toggle:hover {
+      background: rgba(255,255,255,0.3);
+      transform: scale(1.1);
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      body {
+        flex-direction: column;
+        gap: 20px;
+        padding: 10px;
+      }
+      
+      .phone-container {
+        width: 300px;
+        height: 650px;
+      }
+      
+      .study-group-illustration {
+        width: 220px;
+        height: 160px;
+      }
+      
+      .actual-title {
+        font-size: 1.25rem;
+      }
+      
+      .actual-description {
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Theme Toggle -->
+  <button class="theme-toggle" onclick="toggleTheme()" title="Toggle Theme">
+    🌙
+  </button>
+  
+  <!-- Wireframe Design -->
+  <div class="screen-container">
+    <h2 class="screen-title">📐 Wireframe Design</h2>
+    <div class="phone-container">
+      <div class="phone-screen wireframe-screen">
+        <div class="wireframe-image-area">
+          <div class="wireframe-image-placeholder"></div>
+        </div>
+        
+        <div class="wireframe-content-card">
+          <div>
+            <div class="wireframe-title-area"></div>
+            <div class="wireframe-description"></div>
+          </div>
+          <div class="wireframe-button"></div>
+        </div>
+        
+        <div class="wireframe-footer">
+          <div class="wireframe-dots">
+            <div class="wireframe-dot active"></div>
+            <div class="wireframe-dot"></div>
+            <div class="wireframe-dot"></div>
+            <div class="wireframe-dot"></div>
+          </div>
+          <div class="wireframe-skip"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Actual Design -->
+  <div class="screen-container">
+    <h2 class="screen-title">🎨 Actual Design</h2>
+    <div class="phone-container">
+      <div class="phone-screen actual-screen">
+        <div class="actual-image-area">
+          <div class="study-group-illustration">
+            <div class="study-people">
+              <div class="person"></div>
+              <div class="person"></div>
+              <div class="person"></div>
+              <div class="person"></div>
+            </div>
+            <div class="table"></div>
+          </div>
+        </div>
+        
+        <div class="actual-content-card">
+          <div>
+            <div class="actual-title">Join Study Groups</div>
+            <div class="actual-description">Create or join study groups for your courses. Collaborate, share resources, and schedule study sessions together.</div>
+          </div>
+          <button class="actual-button" onclick="nextSlide()">Next</button>
+        </div>
+        
+        <div class="actual-footer">
+          <div class="actual-dots">
+            <div class="actual-dot"></div>
+            <div class="actual-dot"></div>
+            <div class="actual-dot active"></div>
+            <div class="actual-dot"></div>
+          </div>
+          <div class="actual-skip" onclick="skipOnboarding()">SKIP</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <script>
+    let isDark = false;
+    let currentSlide = 2; // Starting at slide 3 (Join Study Groups)
+    
+    const slides = [
+      {
+        title: "Welcome to Study Buddy Finder",
+        description: "Find your perfect study partner at the University of Ghana."
+      },
+      {
+        title: "Find Partners", 
+        description: "Tell us your courses and study preferences to get matched."
+      },
+      {
+        title: "Join Study Groups",
+        description: "Create or join study groups for your courses. Collaborate, share resources, and schedule study sessions together."
+      },
+      {
+        title: "Ready to Study Smarter?",
+        description: "Let's help you connect, learn, and excel."
+      }
+    ];
+    
+    function toggleTheme() {
+      isDark = !isDark;
+      const toggle = document.querySelector('.theme-toggle');
+      
+      if (isDark) {
+        document.body.style.background = 'linear-gradient(135deg, #1a1a2e 0%, #16213e 100%)';
+        toggle.textContent = '☀️';
+      } else {
+        document.body.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+        toggle.textContent = '🌙';
+      }
+    }
+    
+    function updateSlide() {
+      const slide = slides[currentSlide];
+      
+      // Update actual design
+      document.querySelector('.actual-title').textContent = slide.title;
+      document.querySelector('.actual-description').textContent = slide.description;
+      
+      // Update button text
+      const button = document.querySelector('.actual-button');
+      button.textContent = currentSlide === slides.length - 1 ? 'Get Started' : 'Next';
+      
+      // Update dots
+      document.querySelectorAll('.actual-dot').forEach((dot, index) => {
+        dot.classList.toggle('active', index === currentSlide);
+      });
+      
+      document.querySelectorAll('.wireframe-dot').forEach((dot, index) => {
+        dot.classList.toggle('active', index === currentSlide);
+      });
+    }
+    
+    function nextSlide() {
+      if (currentSlide < slides.length - 1) {
+        currentSlide++;
+        updateSlide();
+      } else {
+        alert('🚀 Starting your study journey!\n\n(In the real app, this would navigate to the authentication screen)');
+      }
+    }
+    
+    function skipOnboarding() {
+      alert('⏭️ Skipping to authentication...\n\n(In the real app, this would navigate directly to the auth screen)');
+    }
+    
+    // Initialize
+    updateSlide();
+  </script>
+</body>
+</html>
+
+
+
+
+

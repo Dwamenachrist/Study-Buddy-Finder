@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Schedule Study Session - HTML Screen</title>
+
+  <!-- Ionicons -->
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      padding: 24px;
+    }
+
+    .screen-container { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+    .screen-title { color: #fff; font-weight: 800; text-shadow: 0 2px 8px rgba(0,0,0,0.25); }
+
+    .phone-container {
+      width: 375px;
+      height: 2000px; /* Extended height to fit content; no scrolling for Figma */
+      background: #000;
+      border-radius: 40px;
+      padding: 8px;
+      position: relative;
+      box-shadow: 0 24px 48px rgba(0,0,0,0.35);
+    }
+    .phone-container::before { content: ''; position: absolute; top: 8px; left: 50%; transform: translateX(-50%); width: 150px; height: 30px; background: #000; border-radius: 0 0 16px 16px; z-index: 2; }
+    .phone-screen { width: 100%; height: 100%; border-radius: 32px; overflow: hidden; position: relative; }
+
+    /* Wireframe */
+    .wireframe-screen { background: #ffffff; padding: 20px; display: flex; flex-direction: column; overflow: visible; }
+    .wf-header { margin-top: 56px; }
+    .wf-section-title { width: 180px; height: 18px; background: #000; margin: 16px 0 8px; }
+    .wf-input { height: 56px; border: 2px solid #000; border-radius: 16px; }
+    .wf-note { width: 240px; height: 12px; background: #666; margin: 6px 0 12px; }
+    .wf-row { height: 64px; border: 2px solid #000; border-radius: 16px; margin: 10px 0; }
+    .wf-option { height: 72px; border: 2px solid #000; border-radius: 16px; margin: 10px 0; }
+    .wf-card { height: 80px; border: 2px solid #000; border-radius: 16px; margin: 10px 0; }
+    .wf-chip { height: 52px; border: 2px solid #000; border-radius: 999px; margin: 8px 0; }
+    .wf-footer { position: absolute; left: 20px; right: 20px; bottom: 24px; display: flex; gap: 12px; }
+    .wf-btn { flex: 1; height: 54px; border: 2px solid #000; border-radius: 999px; }
+
+    /* Actual */
+    .actual-screen { background: #0b1220; padding: 0; display: flex; flex-direction: column; overflow: visible; }
+    .section { margin: 16px; }
+    .title { color: #ffffff; font-weight: 900; font-size: 18px; margin-bottom: 8px; }
+    .label { color: #9ca3af; font-size: 13px; margin-bottom: 6px; }
+    .input { background: #0f172a; border: 1px solid #1f2937; color: #e5e7eb; border-radius: 16px; height: 56px; display: flex; align-items: center; gap: 10px; padding: 0 12px; }
+    .textarea { background: #0f172a; border: 1px solid #1f2937; color: #e5e7eb; border-radius: 16px; min-height: 104px; padding: 12px; }
+    .help { color: #6b7280; font-size: 12px; margin-top: 6px; }
+    .icon { color: #60a5fa; font-size: 20px; }
+    .input input { flex: 1; background: transparent; border: none; outline: none; color: #e5e7eb; font-size: 15px; }
+
+    .row { background: #0f172a; border: 1px solid #1f2937; border-radius: 16px; height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; color: #e5e7eb; }
+    .row-left { display: flex; align-items: center; gap: 10px; }
+    .chev { color: #6b7280; }
+
+    .option { background: #0f172a; border: 1px solid #1f2937; border-radius: 16px; padding: 12px; display: flex; align-items: center; justify-content: space-between; color: #e5e7eb; margin-top: 10px; }
+    .opt-left { display: flex; align-items: center; gap: 12px; }
+    .square { width: 44px; height: 44px; border-radius: 10px; background: #2563eb; }
+    .radio { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #374151; display: flex; align-items: center; justify-content: center; }
+    .dot { width: 12px; height: 12px; border-radius: 50%; background: #3b82f6; display: none; }
+    .option.selected .radio { border-color: #3b82f6; }
+    .option.selected .dot { display: block; }
+
+    .course-card { background: #0f172a; border: 1px solid #1f2937; border-radius: 16px; padding: 12px; display: flex; align-items: center; justify-content: space-between; color: #e5e7eb; }
+    .course-left { display: flex; align-items: center; gap: 12px; }
+    .course-ico { width: 44px; height: 44px; border-radius: 10px; background: #2563eb; display: flex; align-items: center; justify-content: center; color: #fff; }
+    .change { color: #60a5fa; font-weight: 800; }
+
+    .participant { background: #0f172a; border: 1px solid #1f2937; border-radius: 16px; padding: 12px; display: flex; align-items: center; justify-content: space-between; color: #e5e7eb; margin-top: 10px; }
+    .p-left { display: flex; align-items: center; gap: 10px; }
+    .avatar { width: 40px; height: 40px; border-radius: 999px; background: #3b82f6; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; }
+    .status { color: #34d399; font-size: 12px; }
+    .status.pending { color: #f59e0b; }
+    .remove { color: #9ca3af; font-size: 20px; cursor: pointer; }
+    .add-participants { background: #0f172a; border: 1px solid #1f2937; border-radius: 999px; height: 48px; display: flex; align-items: center; justify-content: center; color: #e5e7eb; gap: 8px; font-weight: 800; margin-top: 12px; }
+
+    .setting { background: #0f172a; border: 1px solid #1f2937; border-radius: 16px; padding: 12px; display: flex; align-items: center; justify-content: space-between; color: #e5e7eb; margin-top: 10px; }
+    .toggle { width: 24px; height: 24px; border-radius: 6px; border: 2px solid #374151; display: flex; align-items: center; justify-content: center; color: #0b1220; background: transparent; }
+    .toggle.active { background: #3b82f6; border-color: #3b82f6; color: #fff; }
+
+    .footer { position: absolute; left: 16px; right: 16px; bottom: 16px; display: flex; gap: 12px; }
+    .btn { flex: 1; height: 56px; border-radius: 999px; display: flex; align-items: center; justify-content: center; font-weight: 800; }
+    .btn.cancel { background: #0f172a; border: 1px solid #1f2937; color: #e5e7eb; }
+    .btn.primary { background: #3b82f6; color: #fff; box-shadow: 0 10px 24px rgba(59,130,246,.35); }
+
+    /* Theme toggle */
+    .theme-toggle { position: fixed; top: 20px; right: 20px; width: 50px; height: 50px; border-radius: 50%; border: none; color: #fff; background: rgba(255,255,255,0.2); backdrop-filter: blur(10px); cursor: pointer; font-size: 22px; display: flex; align-items: center; justify-content: center; z-index: 5; }
+
+    @media (max-width: 768px) {
+      body { flex-direction: column; gap: 24px; }
+      .phone-container { width: 300px; height: 1800px; }
+    }
+  </style>
+</head>
+<body>
+  <button class="theme-toggle" onclick="toggleTheme()" title="Toggle Theme">🌙</button>
+
+  <!-- Wireframe -->
+  <div class="screen-container">
+    <div class="screen-title">📐 Wireframe</div>
+    <div class="phone-container">
+      <div class="phone-screen wireframe-screen">
+        <div class="wf-header"></div>
+
+        <div class="wf-section-title"></div>
+        <div class="wf-input"></div>
+        <div class="wf-note"></div>
+        <div class="wf-input" style="height:104px"></div>
+        <div class="wf-note"></div>
+
+        <div class="wf-section-title"></div>
+        <div class="wf-row"></div>
+        <div class="wf-row"></div>
+
+        <div class="wf-section-title"></div>
+        <div class="wf-option"></div>
+        <div class="wf-option"></div>
+        <div class="wf-option"></div>
+
+        <div class="wf-section-title"></div>
+        <div class="wf-card"></div>
+
+        <div class="wf-section-title"></div>
+        <div class="wf-card"></div>
+        <div class="wf-card"></div>
+        <div class="wf-chip"></div>
+
+        <div class="wf-section-title"></div>
+        <div class="wf-card"></div>
+        <div class="wf-card"></div>
+
+        <div class="wf-footer">
+          <div class="wf-btn"></div>
+          <div class="wf-btn"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Actual -->
+  <div class="screen-container">
+    <div class="screen-title">🎨 Actual Design</div>
+    <div class="phone-container">
+      <div class="phone-screen actual-screen">
+        <!-- Session Details -->
+        <div class="section">
+          <div class="title">Session Details</div>
+          <div class="label">Session Title *</div>
+          <div class="input"><ion-icon class="icon" name="create-outline"></ion-icon><input placeholder="e.g., DCIT 302 HCI Review" /></div>
+          <div class="help">Be specific so others know what to expect</div>
+          <div style="height:8px"></div>
+          <div class="title" style="font-size:16px">Description (Optional)</div>
+          <div class="textarea" contenteditable="true">What will you be studying? Any specific topics or materials to bring?</div>
+          <div class="help">Let others know what to prepare for</div>
+        </div>
+
+        <!-- Date & Time -->
+        <div class="section">
+          <div class="title">Date & Time</div>
+          <div class="row">
+            <div class="row-left"><ion-icon class="icon" name="calendar-outline"></ion-icon> Today, Dec 15<br/><span style="color:#6b7280; font-size:12px">Select date</span></div>
+            <ion-icon class="chev" name="chevron-down-outline"></ion-icon>
+          </div>
+          <div style="height:8px"></div>
+          <div class="row">
+            <div class="row-left"><ion-icon class="icon" name="time-outline"></ion-icon> 2:00 PM - 4:00 PM<br/><span style="color:#6b7280; font-size:12px">Select time</span></div>
+            <ion-icon class="chev" name="chevron-down-outline"></ion-icon>
+          </div>
+        </div>
+
+        <!-- Location -->
+        <div class="section">
+          <div class="title">Location</div>
+          <div class="option selected" data-opt>
+            <div class="opt-left">
+              <div class="square"></div>
+              <div>
+                <div>Library Study Room 3</div>
+                <div style="color:#6b7280; font-size:12px">Main Library, 2nd Floor</div>
+              </div>
+            </div>
+            <div class="radio"><div class="dot"></div></div>
+          </div>
+          <div class="option" data-opt>
+            <div class="opt-left">
+              <ion-icon class="icon" name="videocam-outline" style="color:#60a5fa"></ion-icon>
+              <div>
+                <div>Online Meeting</div>
+                <div style="color:#6b7280; font-size:12px">Zoom/Google Meet</div>
+              </div>
+            </div>
+            <div class="radio"><div class="dot"></div></div>
+          </div>
+          <div class="option" data-opt>
+            <div class="opt-left">
+              <ion-icon class="icon" name="cafe-outline" style="color:#f59e0b"></ion-icon>
+              <div>
+                <div>Campus Coffee Shop</div>
+                <div style="color:#6b7280; font-size:12px">Student Center</div>
+              </div>
+            </div>
+            <div class="radio"><div class="dot"></div></div>
+          </div>
+        </div>
+
+        <!-- Course -->
+        <div class="section">
+          <div class="title">Course</div>
+          <div class="course-card">
+            <div class="course-left">
+              <div class="course-ico"><ion-icon name="laptop-outline"></ion-icon></div>
+              <div>
+                <div>DCIT 302</div>
+                <div style="color:#6b7280; font-size:12px">Human Computer Interaction</div>
+              </div>
+            </div>
+            <div class="change">Change</div>
+          </div>
+        </div>
+
+        <!-- Participants -->
+        <div class="section">
+          <div class="title">Participants</div>
+          <div class="participant">
+            <div class="p-left">
+              <div class="avatar">M</div>
+              <div>
+                <div>Michael Owusu</div>
+                <div class="status">Confirmed</div>
+              </div>
+            </div>
+            <ion-icon class="remove" name="close-outline"></ion-icon>
+          </div>
+          <div class="participant">
+            <div class="p-left">
+              <div class="avatar" style="background:#7c3aed">J</div>
+              <div>
+                <div>Jennifer Boateng</div>
+                <div class="status pending">Pending</div>
+              </div>
+            </div>
+            <ion-icon class="remove" name="close-outline"></ion-icon>
+          </div>
+          <div class="add-participants"><ion-icon name="person-add-outline"></ion-icon> Add Participants</div>
+        </div>
+
+        <!-- Settings -->
+        <div class="section">
+          <div class="title">Session Settings</div>
+          <div class="setting">
+            <div>
+              <div>Public Session</div>
+              <div style="color:#6b7280; font-size:12px">Allow other students to join</div>
+            </div>
+            <div class="toggle active" data-toggle><ion-icon name="checkmark-outline"></ion-icon></div>
+          </div>
+          <div class="setting">
+            <div>
+              <div>Send Reminders</div>
+              <div style="color:#6b7280; font-size:12px">Notify participants 1 hour before</div>
+            </div>
+            <div class="toggle active" data-toggle><ion-icon name="checkmark-outline"></ion-icon></div>
+          </div>
+        </div>
+
+        <!-- Footer Buttons -->
+        <div class="footer">
+          <div class="btn cancel">Cancel</div>
+          <div class="btn primary" id="createBtn"><ion-icon name="checkmark"></ion-icon>&nbsp;Create Session</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let alt = false;
+    function toggleTheme() {
+      alt = !alt;
+      document.body.style.background = alt
+        ? 'linear-gradient(135deg, #1a1a2e 0%, #16213e 100%)'
+        : 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+    }
+
+    // Location options selection
+    document.querySelectorAll('[data-opt]').forEach(opt => {
+      opt.addEventListener('click', () => {
+        document.querySelectorAll('[data-opt]').forEach(o => o.classList.remove('selected'));
+        opt.classList.add('selected');
+      });
+    });
+
+    // Toggles
+    document.addEventListener('click', (e) => {
+      const t = e.target.closest('[data-toggle]');
+      if (t) t.classList.toggle('active');
+    });
+
+    // Create button
+    const createBtn = document.getElementById('createBtn');
+    createBtn.addEventListener('click', () => {
+      alert('✅ Session created!\n\nIn the real app, this would save the session and invite participants.');
+    });
+  </script>
+</body>
+</html>
+
+
+
+
+
